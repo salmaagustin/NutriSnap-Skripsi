@@ -3,28 +3,82 @@
         {% include 'includes/navbar.html' %}
 
 
-<section class="bg-white">
+<section class="bg-white overflow-x-hidden">
     <!-- Hero Image -->
-<div id="beranda" class="h-svh bg-cover bg-center flex items-center justify-center " style="background-image: url('{{ url_for('static', filename='images/Header.png') }}');">
-    <div class="bg-black bg-opacity-50 h-screen w-full flex items-center justify-center ">
+    <div id="beranda"
+    class="relative min-h-screen overflow-hidden">
+    <!-- Background Slider -->
+
+<div id="heroSlider"
+class="absolute inset-0">
+
+    <div class="hero-slide active"
+        style="background-image:url('{{ url_for('static', filename='images/hero1.png') }}')">
+    </div>
+
+    <div class="hero-slide"
+        style="background-image:url('{{ url_for('static', filename='images/hero2.jpg') }}')">
+    </div>
+
+    <div class="hero-slide"
+        style="background-image:url('{{ url_for('static', filename='images/hero3.jpg') }}')">
+    </div>
+
+    </div>
+    <div class="
+    relative
+    z-10
+    bg-black/50
+    min-h-screen
+    w-full
+    flex
+    items-center
+    justify-center
+    px-4
+    ">
         <div class="text-center px-4 md:px-0">
-            <h2 class="text-4xl text-white font-bold mb-2">Kenali Makananmu, Wujudkan Hidup Sehat</h2>
-            <h6 class="text-white">Langkah kecil untuk pola makan lebih sehat dan gaya hidup yang lebih seimbang</h6>
+            <h2 class="text-4xl text-white font-bold mb-2">Pantau Kebutuhan Gizimu dan Wujudkan Hidup Sehat</h2>
+            <p class="
+text-sm
+md:text-xl
+text-white
+max-w-3xl
+mx-auto
+leading-relaxed
+">Pantau asupan gizimu, kenali makanan yang dikonsumsi, dan bangun pola hidup sehat secara lebih terarah</h6>
         </div>
     </div>
 </div>
 <!-- Hero Image End -->
-    <!-- Klasifikasi section -->
-    <section id="klasifikasi" class="bg-white py-12 px-6 flex items-center justify-center scroll-mt-20 md:scroll-mt-10 ">
+    <!-- Pemantauan Gizi section -->
+    <section id="pemantauan_gizi" class="bg-white py-12 px-6 flex items-center justify-center scroll-mt-20 md:scroll-mt-10 ">
         <div class="container mx-auto">
             <!-- Grid 3 Kolom di Desktop, 1 Kolom di Mobile -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+            <div class="
+grid
+grid-cols-1
+lg:grid-cols-3
+gap-6
+items-center
+">
                 <div class="p-6 flex flex-col items-start text-left">
                     <h3 class="text-xl font-semibold mb-4 text-[#C84C05]">Apa Itu Pola Hidup Sehat?</h3>
                     <p class="text-gray-600 mb-6">Pola hidup sehat dimulai dari pilihan makan yang tepat. NutriSnap bantu kenali makanan agar asupan harian lebih bijak</p>
                 </div>
-                <div class="p-6 flex flex-col items-center text-center">
-                    <img src="{{ url_for('static', filename='images/Sayur.png') }}" alt="Sayur" class="w-100 h-100 mb-4" />
+                <div class="p-2 md:p-4 flex flex-col items-center text-center">
+                    <img
+                    src="{{ url_for('static', filename='images/Sayur.png') }}"
+                    alt="Panduan Gizi"
+                    class="
+                    w-[380px]
+                    sm:w-[280px]
+                    md:w-[320px]
+                    lg:w-[380px]
+                    h-auto
+                    drop-shadow-2xl
+                    plate-spin
+                    mx-auto
+                    ">
                 </div>
                 <div class="p-6 flex flex-col items-end text-right">
                     <h3 class="text-xl font-semibold mb-4 text-[#C84C05]">Manfaat Pola Makan Sehat</h3>
@@ -32,38 +86,77 @@
                 </div>
             </div>
             <!-- Tombol Global di Bawah -->
+            <!-- Tombol Global di Bawah -->
             <div class="flex justify-center mt-5">
-                <a href="{{ url_for('klasifikasi') }}" class="bg-[#C84C05] hover:bg-[#933804] text-white font-bold py-3 px-8 rounded-lg transition duration-300"> Yuk Mulai Klasifikasi </a>
-            </div>
-        </div>
+
+                {% if 'user_id' in session %}
+
+                <a href="{{ url_for('pemantauan_gizi') }}"
+                   class="
+                   bg-[#C84C05]
+                   hover:bg-[#933804]
+                   text-white
+                   font-bold
+                   py-3
+                   px-8
+                   rounded-lg
+                   transition
+                   duration-300
+                   ">
+                
+                    Mulai Pemantauan Gizi Anda
+                
+                </a>
+                
+                {% else %}
+                
+                <a href="{{ url_for('login') }}"
+                   class="
+                   bg-[#C84C05]
+                   hover:bg-[#933804]
+                   text-white
+                   font-bold
+                   py-3
+                   px-8
+                   rounded-lg
+                   transition
+                   duration-300
+                   ">
+                
+                    Mulai Pemantauan Gizi Anda
+                
+                </a>
+                
+                {% endif %}
     </section>
     
-<section id="artikel" class="bg-white py-12 px-6 flex items-center justify-center scroll-mt-20 md:scroll-mt-10">
-    <div class="container mx-auto">
-        <h2 class="text-3xl font-bold text-center mb-4 text-[#55603F]">Artikel Kesehatan</h2>
+    <section id="artikel"
+    class="bg-white pt-28 pb-24 px-6 flex items-center justify-center scroll-mt-20 md:scroll-mt-10">
+    <div class="container mx-auto flex flex-col justify-center">
+        <h2 class="text-3xl font-bold text-center mb-3 text-[#55603F]">Artikel Kesehatan</h2>
         <p class="text-lg text-center mb-10 text-[#626F47]">Dapatkan informasi kesehatan terbaru dan tips untuk hidup lebih sehat.</p>
 
         <!-- Grid 3 Kolom di Desktop, 1 Kolom di Mobile -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-6">
             <!-- Card 1 -->
-            <div class="bg-white border rounded-lg shadow-md p-6">
-                <h3 class="text-xl font-semibold mb-4 text-[#626F47]">7 Tips Menerapkan Pola Makan Sehat yang Mudah Dilakukan</h3>
+            <div class="bg-white border rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-3 text-[#626F47] leading-snug">7 Tips Menerapkan Pola Makan Sehat yang Mudah Dilakukan</h3>
                 <p class="text-gray-600 mb-4 italic">Sumber: Halodoc.</p>
                 <a href="https://www.halodoc.com/artikel/7-tips-menerapkan-pola-makan-sehat-yang-mudah-dilakukan?srsltid=AfmBOoqmW7vkeNJBXD8WGGRnsXvx6la09u1bwmBz5v5L0707qu_qI2Ap" 
                 class="text-[#C84C05] hover:underline"
                 target="_blank" rel="noopener noreferrer">Baca Selengkapnya</a>
             </div>
             <!-- Card 2 -->
-            <div class="bg-white border rounded-lg shadow-md p-6">
-                <h3 class="text-xl font-semibold mb-4 text-[#626F47]">Mengelola Pola Makan Sehat di Tengah Rutinitas Sibuk</h3>
+            <div class="bg-white border rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-3 text-[#626F47] leading-snug">Mengelola Pola Makan Sehat di Tengah Rutinitas Sibuk</h3>
                 <p class="text-gray-600 mb-4 italic">Sumber: Kementrian Kesehatan.</p>
                 <a href="https://keslan.kemkes.go.id/view_artikel/4046/mengelola-pola-makan-sehat-di-tengah-rutinitas-sibuk" 
                 class="text-[#C84C05] hover:underline"
                 target="_blank" rel="noopener noreferrer">Baca Selengkapnya</a>
             </div>
             <!-- Card 3 -->
-            <div class="bg-white border rounded-lg shadow-md p-6">
-                <h3 class="text-xl font-semibold mb-4 text-[#626F47]">9 Langkah Mudah Memulai Pola Hidup Sehat Sehari-Hari</h3>
+            <div class="bg-white border rounded-xl shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-3 text-[#626F47] leading-snug">9 Langkah Mudah Memulai Pola Hidup Sehat Sehari-Hari</h3>
                 <p class="text-gray-600 mb-4 italic">Sumber: RS Siloam</p>
                 <a href="https://www.siloamhospitals.com/informasi-siloam/artikel/pola-hidup-sehat" 
                 class="text-[#C84C05] hover:underline"
@@ -74,42 +167,558 @@
 </section>
     <!-- Artikel kesehatan v2 End section -->
 
-        <!-- Pentingnya Menjaga Asupan Kalori section -->
-        <section id="kalori" class="mt-10 scroll-mt-20 md:scroll-mt-24">
-            <div class="w-full mx-auto text-center">
-                <div class="gap-6">
-                <h2 class="text-3xl font-bold text-center mb-4 text-[#55603F]">Menjaga Asupan Kalori</h2>
-                <p class="text-lg text-center mb-20 text-[#626F47]">Jagalah asupan kalori dalam tubuh anda demi meningkatkan kualitas hidup anda</p>
+<!-- Panduan Gizi -->
+<!-- Panduan Gizi -->
+<section
+id="panduan"
+class="relative py-6 overflow-hidden bg-gradient-to-b from-[#FFFDF7] to-[#FFF4D9] scroll-mt-20 md:scroll-mt-24">
 
-                <div class="relative bg-yellow-100 py-12 rounded-lg overflow-visible">
-                    <div class="grid grid-cols-1 md:grid-cols-3 items-start justify-items-center px-4 -mt-20">
-                        <!-- Card 1 -->
-                        <div class="flex flex-col items-center text-center mb-10">
-                            <img src="/static/images/lauk_sayur.png" alt="Lauk dan Sayur" class="w-40 h-40 object-cover rounded-full shadow-md mb-4" />
-                            <h3 class="font-semibold text-green-900 mb-2">Daftar Kalori Lauk dan Sayur</h3>
-                            <a href="/kalori?kategori=lauk_sayur" class="bg-[#C84C05] hover:bg-[#933804] text-white font-semibold py-2 px-4 rounded-full transition duration-300">Selengkapnya</a>
+    <div class="absolute top-0 left-0 w-72 h-72 bg-orange-200 rounded-full blur-3xl opacity-30"></div>
+    <div class="absolute bottom-0 right-0 w-72 h-72 bg-yellow-200 rounded-full blur-3xl opacity-30"></div>
+
+    <div class="max-w-5xl mx-auto px-6 relative z-10">
+
+        <!-- Heading -->
+        <div class="text-center mb-6">
+
+            <h2 class="text-2xl md:text-3xl font-bold text-[#55603F] mb-2">
+                Panduan Gizi Sehat
+            </h2>
+
+            <p class="text-sm md:text-base text-[#626F47] max-w-3xl mx-auto leading-relaxed">
+                Pelajari dasar kebutuhan nutrisi tubuh untuk membantu menjaga pola makan yang lebih sehat, seimbang, dan sesuai kebutuhan harian.
+            </p>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+
+            <!-- LEFT -->
+            <div class="space-y-3">
+
+                <!-- CARD 1 -->
+                <div
+                onclick="openGuideModal('imt')"
+                class="
+                bg-white
+                rounded-2xl
+                p-3
+                shadow-md
+                hover:-translate-y-1
+                hover:shadow-xl
+                transition
+                duration-300
+                cursor-pointer">
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-scale-balanced text-orange-500 text-xl"></i>
                         </div>
 
-                        <!-- Card 2 -->
-                        <div class="flex flex-col items-center text-center mb-10">
-                            <img src="/static/images/makanan_pokok.png" alt="Makanan Pokok" class="w-40 h-40 object-cover rounded-full shadow-md mb-4" />
-                            <h3 class="font-semibold text-green-900 mb-2">Daftar Kalori Makanan Pokok</h3>
-                            <a href="/kalori?kategori=makanan_pokok" class="bg-[#C84C05] hover:bg-[#933804] text-white font-semibold py-2 px-4 rounded-full transition duration-300">Selengkapnya</a>
+                        <div>
+
+                            <h3 class="text-lg font-semibold text-[#C84C05] mb-1">
+                                Status Gizi dan Indeks Massa Tubuh
+                            </h3>
+
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                IMT digunakan untuk menilai status gizi berdasarkan berat badan dan tinggi badan sehingga dapat diketahui kategori berat badan seseorang.
+                            </p>
+
+                            <p class="text-xs font-medium text-[#C84C05] mt-2">
+                                Klik untuk melihat detail
+                            </p>
+
                         </div>
 
-                        <!-- Card 3 -->
-                        <div class="flex flex-col items-center text-center mb-10">
-                            <img src="/static/images/buah_buah.png" alt="Buah-Buahan" class="w-40 h-40 object-cover rounded-full shadow-md mb-4" />
-                            <h3 class="font-semibold text-green-900 mb-2">Daftar Kalori Buah-Buah</h3>
-                            <a href="/kalori?kategori=buah_buahan" class="bg-[#C84C05] hover:bg-[#933804] text-white font-semibold py-2 px-4 rounded-full transition duration-300">Selengkapnya</a>
-                        </div>
                     </div>
+
                 </div>
+
+                <!-- CARD 2 -->
+                <div
+                onclick="openGuideModal('energi')"
+                class="
+                bg-white
+                rounded-2xl
+                p-3
+                shadow-md
+                hover:-translate-y-1
+                hover:shadow-xl
+                transition
+                duration-300
+                cursor-pointer">
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-12 h-12 rounded-2xl bg-yellow-100 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bolt text-red-500 text-xl"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-lg font-semibold text-[#C84C05] mb-1">
+                                Kebutuhan Energi Harian
+                            </h3>
+
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                BMR dan TDEE digunakan untuk menghitung kebutuhan energi tubuh setiap hari agar konsumsi kalori sesuai kebutuhan.
+                            </p>
+
+                            <p class="text-xs font-medium text-[#C84C05] mt-2">
+                                Klik untuk melihat detail
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 3 -->
+                <div
+                onclick="openGuideModal('gizi')"
+                class="
+                bg-white
+                rounded-2xl
+                p-3
+                shadow-md
+                hover:-translate-y-1
+                hover:shadow-xl
+                transition
+                duration-300
+                cursor-pointer">
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-12 h-12 rounded-2xl bg-green-100 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-utensils text-green-500 text-xl"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-lg font-semibold text-[#C84C05] mb-1">
+                                Gizi Seimbang
+                            </h3>
+
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Tubuh membutuhkan karbohidrat, protein, dan lemak dalam jumlah seimbang untuk menjaga energi dan kesehatan tubuh.
+                            </p>
+
+                            <p class="text-xs font-medium text-[#C84C05] mt-2">
+                                Klik untuk melihat detail
+                            </p>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
-        </section>
-        <!--  Pentingnya Menjaga Asupan Kalori end section -->
-        {% endblock %}
-    </section>
+
+            <!-- RIGHT -->
+            <div class="relative flex justify-center items-center lg:translate-x-6">
+
+                <div class="
+                absolute
+                w-[280px]
+                h-[280px]
+                md:w-[380px]
+                md:h-[380px]
+                rounded-full
+                bg-green-200/40
+                blur-3xl
+                z-0">
+                </div>
+
+                <img
+                id="guidePlate"
+                src="{{ url_for('static', filename='images/panduan.jpg') }}"
+                alt="Panduan Gizi"
+                class="
+                relative
+                z-10
+                rounded-full
+                w-full
+                max-w-[320px]
+                lg:max-w-[430px]
+                xl:max-w-[480px]
+                transition-all
+                duration-500"
+                style="
+                filter:
+                drop-shadow(0 15px 25px rgba(0,0,0,.12))
+                drop-shadow(0 35px 60px rgba(0,0,0,.18));
+                ">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL -->
+    <div
+    id="guideModal"
+    class="fixed inset-0 bg-black/50 hidden z-[9999] flex items-center justify-center p-4">
+
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 relative">
+
+            <button
+            onclick="closeGuideModal()"
+            class="absolute top-4 right-5 text-3xl text-gray-500 hover:text-black">
+                ×
+            </button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
 </section>
+<!-- End Panduan Gizi -->
+<script>
+
+const guideData = {
+
+    imt: {
+    title: "Status Gizi dan Indeks Massa Tubuh",
+    content: `
+
+<p class="mb-4">
+Indeks Massa Tubuh (IMT) digunakan untuk menilai status gizi seseorang berdasarkan berat badan dan tinggi badan.
+</p>
+
+<!-- TAMBAH DI SINI -->    
+    <h4 class="font-semibold mb-2">Fungsi Indeks Massa Tubuh</h4>
+
+    <ul class="list-disc ml-5 mb-4">
+        <li>Mengetahui status gizi</li>
+        <li>Mengidentifikasi risiko obesitas</li>
+        <li>Membantu pemantauan berat badan</li>
+    </ul>
+    <div class="bg-orange-50 border border-orange-100 rounded-xl p-4 mb-4">
+
+<p class="text-sm text-gray-700">
+NutriSnap menggunakan klasifikasi IMT Asia Pasifik yang direkomendasikan WHO untuk menentukan status berat badan berdasarkan hasil perhitungan IMT pengguna.
+</p>
+
+</div>
+    <h4 class="font-semibold mb-2">Kategori IMT Asia Pasifik Menurut WHO</h4>
+
+    <div class="overflow-x-auto">
+        <table class="w-full border border-gray-300 text-sm text-center">
+            <thead class="bg-orange-100">
+                <tr>
+                    <th class="border p-2">Kategori</th>
+                    <th class="border p-2">IMT (kg/m²)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="border p-2">Berat Badan Kurang</td>
+                    <td class="border p-2">&lt; 18,5</td>
+                </tr>
+                <tr>
+                    <td class="border p-2">Normal</td>
+                    <td class="border p-2">18,5 – 22,9</td>
+                </tr>
+                <tr>
+                    <td class="border p-2">Berat Badan Lebih</td>
+                    <td class="border p-2">23,0 – 24,9</td>
+                </tr>
+                <tr>
+                    <td class="border p-2">Obesitas</td>
+                    <td class="border p-2">≥ 25</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="text-gray-500 italic text-sm mt-6">
+    Sumber: WHO Asia-Pacific Classification of BMI.
+</p>
+    `
+},
+
+energi: {
+title: "Kebutuhan Energi Harian",
+content: `
+
+<p class="mb-4">
+BMR (Basal Metabolic Rate) adalah jumlah energi minimum yang dibutuhkan tubuh saat beristirahat untuk menjalankan fungsi dasar seperti bernapas, memompa darah, dan menjaga suhu tubuh.
+</p>
+
+<p class="mb-4">
+TDEE (Total Daily Energy Expenditure) adalah total kebutuhan energi harian yang diperoleh dari hasil perhitungan BMR dan tingkat aktivitas fisik.
+</p>
+<h4 class="font-semibold mb-2 text-[#C84C05]">
+Rumus BMR
+</h4>
+
+<div class="bg-orange-50 p-3 rounded-lg mb-4 text-sm">
+
+<p class="mb-2">
+<b>Laki-laki</b><br>
+BMR = 65 + (13,7 × berat badan) + (5 × tinggi badan) − (6,8 × usia)
+</p>
+
+<p>
+<b>Perempuan</b><br>
+BMR = 655 + (9,6 × berat badan) + (1,8 × tinggi badan) − (4,7 × usia)
+</p>
+
+</div>
+
+<h4 class="font-semibold mb-2 text-[#C84C05]">
+Rumus TDEE
+</h4>
+
+<div class="bg-yellow-50 p-3 rounded-lg mb-4 text-sm">
+TDEE = BMR × Faktor Aktivitas
+</div>
+
+<h4 class="font-semibold mb-2 text-[#C84C05]">
+Kategori Aktivitas Fisik
+</h4>
+<div class="grid md:grid-cols-2 gap-3 mb-5">
+
+<div class="bg-gray-50 rounded-xl p-3">
+<div class="font-semibold">Sangat Ringan</div>
+<div class="text-sm text-gray-500">
+Sedikit beraktivitas
+</div>
+</div>
+
+<div class="bg-green-50 rounded-xl p-3">
+<div class="font-semibold">Ringan</div>
+<div class="text-sm text-gray-500">
+Olahraga 1–3 kali/minggu
+</div>
+</div>
+
+<div class="bg-yellow-50 rounded-xl p-3">
+<div class="font-semibold">Sedang</div>
+<div class="text-sm text-gray-500">
+Olahraga 6–7 kali/minggu
+</div>
+</div>
+
+<div class="bg-red-50 rounded-xl p-3">
+<div class="font-semibold">Berat</div>
+<div class="text-sm text-gray-500">
+Olahraga berat setiap hari
+</div>
+</div>
+
+</div>
+
+<p class="text-gray-500 italic text-sm mt-6">
+    Sumber: Rumus Harris-Benedict dan faktor aktivitas fisik.
+</p>
+`
+},
+
+gizi: {
+title: "Gizi Seimbang",
+content: `
+
+<p class="mb-4">
+Tubuh membutuhkan karbohidrat, protein, dan lemak dalam jumlah yang seimbang untuk menjaga energi, pertumbuhan, dan kesehatan tubuh.
+</p>
+
+<p class="mb-4">
+NutriSnap menghitung kebutuhan zat gizi berdasarkan kebutuhan energi harian (TDEE) dengan komposisi yang digunakan pada sistem.
+</p>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+
+<div class="bg-yellow-50 rounded-xl p-4 text-center">
+
+<i class="fa-solid fa-bowl-rice text-yellow-500 text-2xl mb-2"></i>
+
+<div class="font-bold text-yellow-600 text-xl">
+65%
+</div>
+
+<div class="font-medium">
+Karbohidrat
+</div>
+
+<div class="text-xs text-gray-500 mt-1">
+Sumber energi utama tubuh
+</div>
+
+</div>
+
+<div class="bg-green-50 rounded-xl p-4 text-center">
+
+<i class="fa-solid fa-drumstick-bite text-green-500 text-2xl mb-2"></i>
+
+<div class="font-bold text-green-600 text-xl">
+15%
+</div>
+
+<div class="font-medium">
+Protein
+</div>
+
+<div class="text-xs text-gray-500 mt-1">
+Membangun dan memperbaiki jaringan tubuh
+</div>
+
+</div>
+
+<div class="bg-red-50 rounded-xl p-4 text-center">
+
+<i class="fa-solid fa-seedling text-red-500 text-2xl mb-2"></i>
+
+<div class="font-bold text-red-600 text-xl">
+20%
+</div>
+
+<div class="font-medium">
+Lemak
+</div>
+
+<div class="text-xs text-gray-500 mt-1">
+Cadangan energi dan penyerapan vitamin
+</div>
+
+</div>
+
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-4 mb-5">
+
+<div class="flex items-center gap-2 mb-3">
+<i class="fa-solid fa-calculator text-[#C84C05]"></i>
+<h4 class="font-semibold text-[#C84C05]">
+Perhitungan Kebutuhan Nutrisi pada NutriSnap
+</h4>
+</div>
+
+<p class="text-sm text-gray-700 mb-3">
+NutriSnap menghitung kebutuhan karbohidrat, protein, dan lemak berdasarkan kebutuhan energi harian (TDEE) pengguna.
+</p>
+
+<div class="space-y-2 text-sm">
+
+<p>
+<b>Karbohidrat</b> =
+(65% × TDEE) ÷ 4
+</p>
+
+<p>
+<b>Protein</b> =
+(15% × TDEE) ÷ 4
+</p>
+
+<p>
+<b>Lemak</b> =
+(20% × TDEE) ÷ 9
+</p>
+
+</div>
+
+</div>
+<div class="mt-4 bg-green-50 p-3 rounded-lg text-sm">
+
+<p>
+1 gram karbohidrat = 4 kkal
+</p>
+
+<p>
+1 gram protein = 4 kkal
+</p>
+
+<p>
+1 gram lemak = 9 kkal
+</p>
+
+</div>
+<p class="text-gray-500 italic text-sm mt-6">
+    Sumber: Acceptable Macronutrient Distribution Range
+
+`
+},
+
+};
+    
+    function openGuideModal(type){
+    
+        const data = guideData[type];
+    
+        document.getElementById("modalContent").innerHTML = `
+
+        <div class="border-b pb-4 mb-5">
+
+        <h2 class="text-2xl font-bold text-[#C84C05]">
+        ${data.title}
+        </h2>
+
+        <p class="text-sm text-gray-500 mt-1">
+        Panduan dasar nutrisi dan kesehatan pada NutriSnap
+        </p>
+
+        </div>
+        
+    
+            <div class="text-gray-700 leading-relaxed">
+                ${data.content}
+            </div>
+        `;
+    
+        document.getElementById("guideModal")
+            .classList.remove("hidden");
+    }
+    
+    function closeGuideModal(){
+    
+        document.getElementById("guideModal")
+            .classList.add("hidden");
+    }
+    
+    </script>
+    <script>
+
+        const slides =
+        document.querySelectorAll('.hero-slide');
+        
+        let currentSlide = 0;
+        
+        setInterval(() => {
+        
+            slides[currentSlide]
+                .classList.remove('active');
+        
+            currentSlide =
+                (currentSlide + 1)
+                % slides.length;
+        
+            slides[currentSlide]
+                .classList.add('active');
+        
+        }, 15000);
+        
+        </script>
+    <style>
+
+        .hero-slide{
+            position:absolute;
+            inset:0;
+            background-size:cover;
+            background-position:center;
+            opacity:0;
+            transition:opacity 1.5s ease-in-out;
+        }
+        
+        .hero-slide.active{
+            opacity:1;
+        }
+        
+        </style>
+        {% endblock %}
+     </section>
+      </section>

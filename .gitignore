@@ -1,42 +1,19 @@
-# ====== Python Virtual Environment ======
-venv/
-myenv/
-env/
-ENV/
-
-# ====== Python Cache ======
+# Python Cache
 __pycache__/
 *.py[cod]
-*$py.class
 
-# ====== Dataset / Large Data (tidak perlu diupload ke Railway) ======
-dataset/
-data/
-*.csv
-*.tsv
-*.zip
-*.tar.gz
+# Virtual Environment
+myenv/
+venv/
+.venv/
+env/
 
-# ====== Flask Specific ======
-instance/
-*.db
-*.sqlite
-*.sqlite3
+# User Uploads
+static/uploads/
 
-# ====== Logs ======
-*.log
+# VS Code
+.vscode/
 
-# ====== Jupyter Notebook checkpoints ======
-.ipynb_checkpoints
-
-# ====== Build / Packaging ======
-build/
-dist/
-*.egg-info/
-.eggs/
-
-# ====== System / Editor Files ======
+# OS
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/

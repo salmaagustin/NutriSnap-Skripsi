@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Daftar NutriSnap</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+    <style>
+        body{
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-6 md:py-0 bg-[#f4f4f5] flex items-center justify-center p-5">
+
+    <div class="w-full max-w-[850px] bg-white rounded-[20px] overflow-hidden shadow-lg grid grid-cols-1 md:grid-cols-2">
+
+        <!-- LEFT -->
+        <div
+        class="relative flex flex-col justify-center md:justify-start min-h-[220px] md:min-h-full p-6 bg-cover bg-center"
+            style="background-image: url('{{ url_for('static', filename='images/login-bg.jpg') }}');"
+        >
+
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-[#C84C05]/70"></div>
+
+            <!-- Text -->
+            <div class="relative z-10 mt-auto md:mt-0">
+
+                <h1 class="text-2xl font-extrabold text-white mb-3">
+                    NutriSnap
+                </h1>
+
+                <p class="text-orange-100 text-[15px]">
+                    Monitoring gizi pintar untuk pola hidup sehat dan seimbang.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="bg-[#f8f8f8] flex items-center justify-center px-6 py-5">
+
+            <div class="w-full max-w-[280px]">
+
+                <h2 class="text-2xl font-bold text-[#C84C05] mb-1">
+                    Daftar
+                </h2>
+
+                <p class="text-gray-500 mb-6 text-sm">
+                    Daftarkan akun untuk mulai memantau pola konsumsi harian.
+                </p>
+
+                <!-- Flash Message -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+
+                        <div class="mb-5 px-3 py-2.5 text-sm rounded-lg
+                            {% if category == 'danger' %}
+                                bg-red-100 text-red-700 border border-red-300
+                            {% else %}
+                                bg-green-100 text-green-700 border border-green-300
+                            {% endif %}
+                        ">
+                            {{ message }}
+                        </div>
+
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" class="space-y-4">
+
+                    <!-- Username -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Nama Pengguna
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Masukkan username"
+                            required
+                            autocomplete="off"
+                            class="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 bg-white
+                            focus:outline-none focus:ring-2 focus:ring-[#C84C05]/20
+                            focus:border-[#C84C05] transition duration-300"
+                        >
+
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Kata Sandi
+                        </label>
+
+                        <div class="relative">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Masukkan password"
+                                required
+                                autocomplete="new-password"
+                                class="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 bg-white
+                                pr-10 focus:outline-none focus:ring-2 focus:ring-[#C84C05]/20
+                                focus:border-[#C84C05] transition duration-300"
+                            >
+
+                            <img
+                                id="eye1"
+                                src="{{ url_for('static', filename='images/icon-eye.png') }}"
+                                onclick="togglePassword('password', 'eye1')"
+                                class="
+                                absolute
+                                right-3
+                                top-1/2
+                                -translate-y-1/2
+                                w-5
+                                h-5
+                                opacity-50
+                                cursor-pointer
+                                hover:opacity-100
+                                transition
+                                "
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Konfirmasi Kata Sandi
+                        </label>
+
+                        <div class="relative">
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Konfirmasi password"
+                                required
+                                autocomplete="new-password"
+                                class="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 bg-white
+                                pr-10 focus:outline-none focus:ring-2 focus:ring-[#C84C05]/20
+                                focus:border-[#C84C05] transition duration-300"
+                            >
+
+                            <img
+                            id="eye2"
+                            src="{{ url_for('static', filename='images/icon-eye.png') }}"
+                            onclick="togglePassword('confirm_password', 'eye2')"
+                            class="
+                            absolute
+                            right-3
+                            top-1/2
+                            -translate-y-1/2
+                            w-5
+                            h-5
+                            opacity-50
+                            cursor-pointer
+                            hover:opacity-100
+                            transition
+                            "
+                        >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Button -->
+                    <button
+                        type="submit"
+                        class="w-full bg-[#C84C05] hover:bg-[#a63f04] text-white py-2.5 rounded-lg font-semibold text-base shadow-md transition duration-300"
+                    >
+                        Lanjutkan
+                    </button>
+
+                </form>
+
+                <!-- Login -->
+                <p class="text-center text-gray-500 mt-6 text-sm">
+                    Sudah punya akun?
+
+                    <a href="/login"
+                       class="text-[#C84C05] font-semibold hover:underline">
+                        Masuk
+                    </a>
+                </p>
+
+                <!-- Back -->
+                <div class="text-center mt-3">
+
+                    <a href="/"
+                       class="text-sm text-gray-400 hover:text-[#C84C05] transition">
+                        Kembali ke Halaman Utama
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function togglePassword(id, eyeId) {
+
+        const input = document.getElementById(id);
+        const eye = document.getElementById(eyeId);
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            eye.src =
+            "{{ url_for('static', filename='images/icon-eye-off.png') }}";
+
+        } else {
+
+            input.type = "password";
+
+            eye.src =
+            "{{ url_for('static', filename='images/icon-eye.png') }}";
+
+        }
+
+        }
+
+        const form = document.querySelector("form")
+
+        form.addEventListener("submit", function(e){
+
+            const password = document.getElementById("password").value
+            const confirmPassword = document.getElementById("confirm_password").value
+
+            if(password !== confirmPassword){
+
+                e.preventDefault()
+
+                alert("Konfirmasi password tidak cocok!")
+            }
+
+        })
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Lengkapi Profil - NutriSnap</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+    <style>
+        body{
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-6 md:py-0 bg-[#f4f4f5] flex items-center justify-center p-5">
+
+    <div class="w-full max-w-[850px] bg-white rounded-[20px] overflow-hidden shadow-lg grid grid-cols-1 md:grid-cols-2">
+        <!-- LEFT -->
+        <div
+        class="relative flex flex-col justify-center md:justify-start min-h-[220px] md:min-h-full p-6 bg-cover bg-center"
+            style="background-image: url('{{ url_for('static', filename='images/login-bg.jpg') }}');"
+        >
+
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-[#C84C05]/70"></div>
+
+            <!-- Text -->
+            <div class="relative z-10 mt-auto md:mt-0">
+
+                <h1 class="text-2xl font-extrabold text-white mb-3">
+                    NutriSnap
+                </h1>
+                
+                <p class="text-orange-100 text-sm md:text-[15px] leading-relaxed max-w-[500px]">
+                    Lengkapi data kesehatan untuk menghitung IMT, BMR, TDEE, serta kebutuhan nutrisi harian secara lebih akurat.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="bg-[#f8f8f8] flex items-center justify-center px-6 py-8 md:py-10">
+
+            <div class="w-full max-w-[280px]">
+
+                <h2 class="text-2xl font-bold text-[#C84C05] mb-1">
+                    Profil
+                </h2>
+
+                <p class="text-gray-500 mb-6 text-sm">
+                    Lengkapi informasi kesehatan kamu
+                </p>
+
+                <form method="POST" class="space-y-4">
+
+                    <!-- Nama -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Nama Lengkap
+                        </label>
+
+                        <input
+                            type="text"
+                            name="nama"
+                            placeholder="Masukkan nama lengkap"
+                            required
+                            class="
+                            w-full
+                            px-3
+                            py-2.5
+                            text-sm
+                            rounded-lg
+                            border
+                            border-gray-200
+                            bg-white
+                            focus:outline-none
+                            focus:ring-2
+                            focus:ring-[#C84C05]/20
+                            focus:border-[#C84C05]
+                            transition
+                            duration-300
+                            "
+                        >
+
+                    </div>
+
+                    <!-- Usia -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Usia
+                        </label>
+
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            name="usia"
+                            placeholder="Masukkan usia"
+                            required
+                            class="
+                            w-full
+                            px-3
+                            py-2.5
+                            text-sm
+                            rounded-lg
+                            border
+                            border-gray-200
+                            bg-white
+                            focus:outline-none
+                            focus:ring-2
+                            focus:ring-[#C84C05]/20
+                            focus:border-[#C84C05]
+                            transition
+                            duration-300
+                            "
+                        >
+
+                    </div>
+
+                    <!-- Jenis Kelamin -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Jenis Kelamin
+                        </label>
+
+                        <input
+                            type="hidden"
+                            name="jenis_kelamin"
+                            id="jenisKelaminInput"
+                            required
+                        >
+
+                        <div class="relative z-[999]">
+
+                            <button
+                                type="button"
+                                id="genderBtn"
+                                class="
+                                w-full
+                                flex
+                                items-center
+                                justify-between
+                                px-3
+                                py-2.5
+                                text-sm
+                                rounded-lg
+                                border
+                                border-gray-200
+                                bg-white
+                                "
+                            >
+
+                                <span id="genderText" class="text-gray-500">
+                                    Pilih jenis kelamin
+                                </span>
+
+                                <svg
+                                    class="w-4 h-4 text-gray-500"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M19 9l-7 7-7-7"/>
+
+                                </svg>
+
+                            </button>
+
+                            <div
+                                id="genderMenu"
+                                class="
+                                hidden
+                                absolute
+                                top-full
+                                left-0
+                                right-0
+                                mt-1
+                                bg-white
+                                border
+                                border-gray-200
+                                rounded-lg
+                                shadow-lg
+                                overflow-hidden
+                                z-50
+                                "
+                            >
+
+                                <button
+                                    type="button"
+                                    class="gender-option w-full text-left px-3 py-2 hover:bg-orange-50"
+                                    data-value="Laki-laki">
+
+                                    Laki-laki
+
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="gender-option w-full text-left px-3 py-2 hover:bg-orange-50"
+                                    data-value="Perempuan">
+
+                                    Perempuan
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Berat -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Berat Badan (kg)
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.1"
+                            name="berat_badan"
+                            placeholder="Contoh: 55"
+                            required
+                            class="
+                            w-full
+                            px-3
+                            py-2.5
+                            text-sm
+                            rounded-lg
+                            border
+                            border-gray-200
+                            bg-white
+                            focus:outline-none
+                            focus:ring-2
+                            focus:ring-[#C84C05]/20
+                            focus:border-[#C84C05]
+                            transition
+                            duration-300
+                            "
+                        >
+
+                    </div>
+
+                    <!-- Tinggi -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Tinggi Badan (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="tinggi_badan"
+                            placeholder="Contoh: 165"
+                            required
+                            class="
+                            w-full
+                            px-3
+                            py-2.5
+                            text-sm
+                            rounded-lg
+                            border
+                            border-gray-200
+                            bg-white
+                            focus:outline-none
+                            focus:ring-2
+                            focus:ring-[#C84C05]/20
+                            focus:border-[#C84C05]
+                            transition
+                            duration-300
+                            "
+                        >
+
+                    </div>
+
+                    <!-- Aktivitas -->
+                    <div>
+
+                        <label class="block text-gray-700 font-medium mb-1 text-xs">
+                            Aktivitas
+                        </label>
+                        <div class="relative">
+                            <input
+                            type="hidden"
+                            name="aktivitas"
+                            id="aktivitasInput"
+                            required
+                        >
+                        
+                        <div class="relative">
+                        
+                            <button
+                                type="button"
+                                id="aktivitasBtn"
+                                class="
+                                w-full
+                                flex
+                                items-center
+                                justify-between
+                                px-3
+                                py-2.5
+                                text-sm
+                                rounded-lg
+                                border
+                                border-gray-200
+                                bg-white
+                                "
+                            >
+                        
+                                <span id="aktivitasText" class="text-gray-500">
+                                    Pilih aktivitas
+                                </span>
+                        
+                                <svg
+                                    class="w-4 h-4 text-gray-500"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                        
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M19 9l-7 7-7-7"/>
+                        
+                                </svg>
+                        
+                            </button>
+                        
+                            <div
+                            id="aktivitasMenu"
+                            class="
+                            hidden
+                            absolute
+                            bottom-full
+                            left-0
+                            right-0
+                            mb-1
+                            bg-white
+                            border
+                            border-gray-200
+                            rounded-lg
+                            shadow-lg
+                            max-h-48
+                            overflow-y-auto
+                            z-50
+                            "
+                        >
+                        
+                                <button type="button"
+                                    class="aktivitas-option w-full text-left px-3 py-2 hover:bg-orange-50"
+                                    data-value="sangat_ringan">
+                        
+                                    Sangat Ringan
+                        
+                                </button>
+                        
+                                <button type="button"
+                                    class="aktivitas-option w-full text-left px-3 py-2 hover:bg-orange-50"
+                                    data-value="ringan">
+                        
+                                    Ringan
+                        
+                                </button>
+                        
+                                <button type="button"
+                                    class="aktivitas-option w-full text-left px-3 py-2 hover:bg-orange-50"
+                                    data-value="sedang">
+                        
+                                    Sedang
+                        
+                                </button>
+                        
+                                <button type="button"
+                                    class="aktivitas-option w-full text-left px-3 py-2 hover:bg-orange-50"
+                                    data-value="berat">
+                        
+                                    Berat
+                        
+                                </button>
+                        
+                            </div>
+                        
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Button -->
+                    <button
+                        type="submit"
+                        class="w-full bg-[#C84C05] hover:bg-[#a63f04] text-white py-2.5 rounded-lg font-semibold text-base shadow-md transition duration-300"
+                    >
+                        Simpan Profil
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+
+        // Jenis Kelamin
+        
+        const genderBtn =
+        document.getElementById('genderBtn');
+        
+        const genderMenu =
+        document.getElementById('genderMenu');
+        
+        const genderInput =
+        document.getElementById('jenisKelaminInput');
+        
+        const genderText =
+        document.getElementById('genderText');
+        
+        genderBtn.addEventListener('click', () => {
+            genderMenu.classList.toggle('hidden');
+        });
+        
+        document.querySelectorAll('.gender-option')
+        .forEach(item => {
+        
+            item.addEventListener('click', () => {
+        
+                genderInput.value =
+                item.dataset.value;
+        
+                genderText.textContent =
+                item.dataset.value;
+        
+                genderText.classList.remove('text-gray-500');
+        
+                genderMenu.classList.add('hidden');
+        
+            });
+        
+        });
+        
+        
+        // Aktivitas
+        
+        const aktivitasBtn =
+        document.getElementById('aktivitasBtn');
+        
+        const aktivitasMenu =
+        document.getElementById('aktivitasMenu');
+        
+        const aktivitasInput =
+        document.getElementById('aktivitasInput');
+        
+        const aktivitasText =
+        document.getElementById('aktivitasText');
+        
+        aktivitasBtn.addEventListener('click', () => {
+            aktivitasMenu.classList.toggle('hidden');
+        });
+        
+        document.querySelectorAll('.aktivitas-option')
+        .forEach(item => {
+        
+            item.addEventListener('click', () => {
+        
+                aktivitasInput.value =
+                item.dataset.value;
+        
+                aktivitasText.textContent =
+                item.textContent.trim();
+        
+                aktivitasText.classList.remove('text-gray-500');
+        
+                aktivitasMenu.classList.add('hidden');
+        
+            });
+        
+        });
+        
+        </script>
+</body>
+</html>

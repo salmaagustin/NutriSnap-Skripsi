@@ -1,0 +1,357 @@
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- OVERLAY -->
+<div
+    id="sidebarOverlay"
+    class="fixed inset-0 bg-black/40 hidden z-40"
+></div>
+
+<!-- SIDEBAR -->
+<div
+id="sidebar"
+class="
+fixed
+left-0
+top-0
+bottom-0
+w-[240px]
+bg-[#C84C05]
+px-5
+py-8
+text-white
+shadow-xl
+flex
+flex-col
+justify-between
+z-50
+overflow-hidden
+transition-all
+duration-300
+">
+
+    <div>
+
+        <!-- HEADER -->
+        <div
+        class="
+        flex
+        items-center
+        gap-4
+        mb-10
+        ">
+        
+        <button
+        id="sidebarToggle"
+        class="
+        w-10
+        h-10
+        flex
+        items-center
+        justify-center
+        rounded-xl
+        hover:bg-white/10
+        transition
+        shrink-0
+        ">
+                <i data-lucide="menu"></i>
+            </button>
+        
+            <div
+            id="brandSection"
+            class="-ml-4"
+            >
+        
+                <h1 class="text-2xl font-bold tracking-tight leading-tight">
+        
+                    NutriSnap
+        
+                    <span
+                    class="block text-sm font-light text-orange-200 mt-0.5">
+                        Administrator
+                    </span>
+        
+                </h1>
+        
+            </div>
+        
+        </div>
+        <!-- MENU -->
+        <div
+            id="sidebar-menu"
+            class="flex flex-col gap-1"
+        >
+
+            <a
+                href="/admin/dashboard"
+                class="menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/15 transition text-sm font-medium text-white/80 hover:text-white"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/dashboard.png') }}"
+                    class="w-4 h-4 object-contain opacity-70 transition-opacity"
+                >
+
+                <span class="menu-text">
+                    Dashboard
+                </span>
+
+            </a>
+
+            <div class="my-4 border-b border-white/10"></div>
+
+            <p
+                id="masterDataText"
+                class="
+                text-[10px]
+                text-white/40
+                font-bold
+                uppercase
+                tracking-wider
+                mb-2
+                px-3
+                "
+            >
+                Master Data
+            </p>
+
+            <a
+                href="/admin/makanan"
+                class="menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 transition text-sm text-white/80 hover:text-white font-medium"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/kelola-nutrisi.png') }}"
+                    class="w-4 h-4 object-contain opacity-70 transition-opacity"
+                >
+
+                <span class="menu-text">
+                    Kelola Gizi
+                </span>
+
+            </a>
+
+            <a
+                href="/admin/rekomendasi"
+                class="menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 transition text-sm text-white/80 hover:text-white font-medium"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/rekomendasi.png') }}"
+                    class="w-4 h-4 object-contain opacity-70 transition-opacity"
+                >
+
+                <span class="menu-text">
+                    Kelola Rekomendasi
+                </span>
+
+            </a>
+
+            <a
+                href="/admin/pengguna"
+                class="menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 transition text-sm text-white/80 hover:text-white font-medium"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/pengguna.png') }}"
+                    class="w-4 h-4 object-contain opacity-70 transition-opacity"
+                >
+
+                <span class="menu-text">
+                    Data Pengguna
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- LOGOUT -->
+    <div>
+
+        <a
+            href="/admin/logout"
+            class="
+            menu-link
+            flex
+            items-center
+            justify-center
+            gap-2
+            bg-white/10
+            hover:bg-red-500/80
+            transition
+            w-full
+            h-11
+            rounded-xl
+            font-medium
+            text-xs
+            border
+            border-white/10
+            hover:border-transparent
+            "
+        >
+            <img
+                src="{{ url_for('static', filename='images/logout.png') }}"
+                class="w-4 h-4 object-contain"
+            >
+
+            <span class="menu-text">
+                Keluar
+            </span>
+
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+html,
+body{
+    min-height:100dvh;
+}
+.sidebar-collapsed{
+    width:80px !important;
+}
+#mainContent{
+    min-width:0;
+    width:auto;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    transition:all .3s ease;
+}
+#sidebar{
+    position: sticky;
+    top:0;
+
+    left:0;
+    bottom:0;
+    z-index:50;
+}
+.sidebar-collapsed #brandSection{
+    display:none;
+}
+
+.sidebar-collapsed #masterDataText{
+    display:none;
+}
+
+.sidebar-collapsed .menu-text{
+    display:none;
+}
+
+.sidebar-collapsed .menu-link{
+    justify-content:center;
+}
+
+.sidebar-collapsed #sidebar-menu{
+    align-items:center;
+}
+@media (max-width:767px){
+
+.sidebar-collapsed{
+    width:80px !important;
+}
+
+}
+/* FIX SIDEBAR AGAR TIDAK IKUT SCROLL */
+#sidebar{
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+    z-index: 9999;
+}
+
+/* MOBILE */
+@media (max-width:767px){
+
+    #sidebar{
+    position: fixed !important;
+    top:0 !important;
+    left:0 !important;
+    height:100dvh !important;
+    overflow:hidden !important;
+}
+
+}
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    lucide.createIcons();
+
+    // ACTIVE MENU
+    const currentPath = window.location.pathname;
+
+    document
+    .querySelectorAll("#sidebar-menu a")
+    .forEach(link => {
+
+        if(link.getAttribute("href") === currentPath){
+
+            link.classList.add(
+                "bg-white/10",
+                "text-white"
+            );
+
+            link.classList.remove(
+                "text-white/80"
+            );
+
+            const img =
+            link.querySelector("img");
+
+            if(img){
+
+                img.classList.remove("opacity-70");
+                img.classList.add("opacity-100");
+
+            }
+
+        }
+
+    });
+
+    // COLLAPSE SIDEBAR
+    const sidebar =
+    document.getElementById("sidebar");
+
+    const toggle =
+    document.getElementById("sidebarToggle");
+
+    const mainContent =
+    document.getElementById("mainContent");
+    if(mainContent){
+        mainContent.style.marginLeft = "240px";
+    }
+    toggle.addEventListener("click", () => {
+
+    sidebar.classList.toggle(
+        "sidebar-collapsed"
+    );
+
+    if(mainContent){
+
+        if(
+            sidebar.classList.contains(
+                "sidebar-collapsed"
+            )
+        ){
+
+            mainContent.style.marginLeft =
+            "80px";
+
+        }else{
+
+            mainContent.style.marginLeft =
+            "240px";
+
+        }
+
+    }
+
+    });
+
+});
+
+</script>

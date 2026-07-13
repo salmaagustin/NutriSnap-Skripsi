@@ -1,0 +1,1585 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Tambah Konsumsi - NutriSnap
+{% endblock %}
+{% block head %}
+<style>
+#variantList::-webkit-scrollbar{
+    width:6px;
+}
+
+#variantList::-webkit-scrollbar-track{
+    background:#f3f3f3;
+    border-radius:10px;
+}
+
+#variantList::-webkit-scrollbar-thumb{
+    background:#C84C05;
+    border-radius:10px;
+}
+
+#variantList::-webkit-scrollbar-thumb:hover{
+    background:#a63e03;
+}
+@keyframes fadeIn {
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.animate-fadeIn{
+    animation:fadeIn .25s ease;
+}
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="bg-[#f7f3ef]">
+
+    <div class="max-w-6xl mx-auto w-full px-8 py-8">
+
+        <!-- HEADER -->
+        <div class="flex items-start justify-between mb-6">
+
+            <div>
+
+                <h1 class="text-2xl font-bold text-[#C84C05]">
+
+                    {% if waktu_makan == 'makan_pagi' %}
+                        Makan Pagi
+
+                    {% elif waktu_makan == 'makan_siang' %}
+                        Makan Siang
+
+                    {% elif waktu_makan == 'makan_malam' %}
+                        Makan Malam
+
+                    {% else %}
+                        Camilan / Lainnya
+                    {% endif %}
+
+                </h1>
+
+                <p class="text-[#E88A4A] text-base mt-1">
+                    {{ tanggal_indonesia }}
+                </p>
+
+            </div>
+
+            <!-- BATAL -->
+            <a
+                href="/pemantauan_gizi"
+                class="
+                text-lg font-semibold text-[#C84C05]
+                hover:opacity-70 transition
+                ">
+
+                Batal
+
+            </a>
+
+        </div>
+
+        <!-- SEARCH AREA -->
+        <div class="flex items-start gap-4 w-full">
+
+            <!-- KIRI -->
+            <div class="flex-1 min-w-0">
+
+                <!-- INPUT -->
+                <div class="relative">
+
+                    <!-- ICON SEARCH -->
+                    <i class="
+                    fa-solid fa-magnifying-glass
+                    absolute
+                    left-4
+                    top-1/2
+                    -translate-y-1/2
+                    text-gray-400
+                    text-base
+                    "></i>
+
+                    <!-- INPUT -->
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Cari makanan yang kamu makan"
+                        class="
+                        w-full
+                        h-14
+                        rounded-xl
+                        border-2 border-[#F4A261]
+                        bg-white
+                        pl-12 pr-4
+                        text-base
+                        text-gray-600
+                        focus:outline-none
+                        "
+                    >
+
+                </div>
+
+                <!-- HASIL -->
+                <div
+                    id="hasilPencarian"
+                    class="
+                    mt-4
+                    bg-white
+                    rounded-2xl
+                    overflow-hidden
+                    shadow-sm
+                    border border-gray-200
+                    hidden
+                    ">
+                </div>
+
+                <!-- PAGINATION -->
+                <div
+                    id="pagination"
+                    class="
+                    mt-4
+                    flex items-center justify-between
+                    hidden
+                    ">
+                </div>
+
+            </div>
+            
+            <!-- BUTTON CAMERA -->
+        <button
+                onclick="openImageOption()"
+                class="
+                shrink-0
+                mt-1
+                hover:scale-105
+                transition
+                cursor-pointer
+                ">
+
+                <div class="
+                w-12 h-12
+                rounded-xl
+                bg-[#C84C05]
+                flex items-center justify-center
+                hover:bg-[#a63e03]
+                transition
+                ">
+                
+                <i class="fa-solid fa-camera text-white text-lg"></i>
+                
+                </div>
+
+        </button>
+
+        <!-- INPUT CAMERA -->
+        <input
+            type="file"
+            id="cameraInput"
+            accept="image/*"
+            capture="environment"
+            hidden
+        >
+
+        <!-- INPUT GALLERY -->
+        <input
+            type="file"
+            id="galleryInput"
+            accept="image/*"
+            hidden
+        >
+
+        </div>
+        <div
+id="emptyState"
+class="
+mt-6
+bg-white
+rounded-3xl
+border
+border-gray-200
+py-14
+px-8
+text-center
+">
+
+    <i class="
+    fa-solid fa-utensils
+    text-4xl
+    text-[#C84C05]
+    mb-4
+    "></i>
+
+    <h3 class="
+    text-xl
+    font-semibold
+    text-gray-800
+    ">
+        Cari Makanan
+    </h3>
+
+    <p class="
+    text-gray-500
+    mt-2
+    ">
+        Ketik nama makanan atau gunakan kamera untuk mendeteksi makanan secara otomatis.
+    </p>
+
+</div>
+
+    </div>
+
+</div>
+<!-- MODAL PILIH VARIAN -->
+<div
+id="variantModal"
+class="
+fixed inset-0
+bg-black/40
+hidden
+items-center
+justify-center
+z-[9999]
+">
+
+<div
+class="
+bg-white
+w-full
+max-w-md
+max-h-[80vh]
+rounded-3xl
+p-6
+flex
+flex-col
+">
+
+<h3 class="
+text-xl
+font-bold
+text-[#C84C05]
+mb-2
+">
+Pilih Jenis Makanan
+</h3>
+
+<p class="
+text-gray-500
+text-sm
+mb-5
+">
+Pilih jenis makanan yang sesuai
+</p>
+
+<div
+id="variantList"
+class="
+space-y-3
+max-h-[380px]
+overflow-y-auto
+pr-2
+"
+>
+</div>
+
+</div>
+
+</div>
+<!-- MODAL EDIT -->
+<div
+    id="modalEdit"
+    class="
+    fixed inset-0
+    bg-black/40
+    hidden
+    items-center
+    justify-center
+    z-50
+    ">
+
+    <div class="
+    bg-white
+    rounded-[24px]
+    w-full
+    max-w-[340px]
+    p-4
+    shadow-2xl
+    animate-fadeIn
+    ">
+
+<div class="flex justify-end mb-2">
+
+    <button
+        onclick="closeModal()"
+        class="
+        w-9 h-9
+        rounded-full
+        hover:bg-gray-100
+        text-gray-500
+        transition
+        ">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+</div>
+        <!-- PREVIEW IMAGE -->
+        <img
+        id="previewImage"
+        src=""
+        class="
+        hidden
+        w-full
+        h-24
+        object-cover
+        rounded-xl
+        mb-4
+        ">
+        <!-- NAMA -->
+        <h2
+        id="modalNama"
+        class="
+        text-lg
+        font-bold
+            text-gray-800
+            mb-6
+        ">
+        </h2>
+
+        <!-- JUMLAH -->
+        <div class="mb-5">
+
+            <p class="
+                text-gray-500
+                mb-2
+            ">
+                Jumlah gram
+            </p>
+
+            <input
+                type="number"
+                id="modalJumlah"
+                oninput="updatePreview()"
+                value="100"
+                class="
+                w-full
+                h-12
+                rounded-2xl
+                border-2 border-gray-200
+                px-5
+                text-lg
+                focus:outline-none
+                focus:border-[#C84C05]
+            "
+            >
+
+        </div>
+
+        <!-- INFO -->
+        <div class="grid grid-cols-2 gap-2 mb-5">
+
+            <!-- KALORI -->
+            <div class="bg-gray-100 rounded-2xl p-3 text-center">
+        
+                <p class="text-gray-500 text-sm">
+                    Kalori
+                </p>
+        
+                <h3
+                    id="previewKalori"
+                    class="text-xl font-bold text-[#C84C05]">
+        
+                    0
+        
+                </h3>
+        
+            </div>
+        
+            <!-- PROTEIN -->
+            <div class="bg-gray-100 rounded-2xl p-3 text-center">
+        
+                <p class="text-gray-500 text-sm">
+                    Protein
+                </p>
+        
+                <h3
+                    id="previewProtein"
+                    class="text-xl font-bold text-[#1ABC9C]">
+        
+                    0g
+        
+                </h3>
+        
+            </div>
+        
+            <!-- LEMAK -->
+            <div class="bg-gray-100 rounded-2xl p-3 text-center">
+        
+                <p class="text-gray-500 text-sm">
+                    Lemak
+                </p>
+        
+                <h3
+                    id="previewLemak"
+                    class="text-xl font-bold text-[#3498DB]">
+        
+                    0g
+        
+                </h3>
+        
+            </div>
+        
+            <!-- KARBO -->
+            <div class="bg-gray-100 rounded-2xl p-3 text-center">
+        
+                <p class="text-gray-500 text-sm">
+                    Karbohidrat
+                </p>
+        
+                <h3
+                    id="previewKarbo"
+                    class="text-xl font-bold text-[#E74C3C]">
+        
+                    0g
+        
+                </h3>
+        
+            </div>
+        
+        </div>
+
+        <!-- BUTTON -->
+        <div class="flex gap-3">
+
+            <!-- BATAL -->
+            <button
+                onclick="closeModal()"
+                class="
+                flex-1
+                h-12
+                rounded-2xl
+                bg-gray-200
+                text-gray-700
+                font-semibold
+            ">
+
+                Batal
+
+            </button>
+           
+            <!-- SIMPAN -->
+            <button
+                onclick="simpanMakanan()"
+                class="
+                flex-1
+                h-12
+                rounded-2xl
+                bg-[#C84C05]
+                text-white
+                font-semibold
+            ">
+
+                Simpan
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL PILIH FOTO -->
+<div
+id="modalImageOption"
+class="
+fixed inset-0
+bg-black/60 backdrop-blur-sm
+hidden
+items-center
+justify-center
+z-[9999]
+p-4
+">
+
+    <div
+    class="
+    bg-white
+    rounded-[32px]
+    w-full
+    max-w-md
+    shadow-2xl
+    overflow-hidden
+    animate-fadeIn
+    ">
+
+        <!-- HEADER -->
+        <div class="flex items-center justify-between p-6 border-b">
+
+            <div>
+
+                <h2 class="text-2xl font-bold text-[#C84C05]">
+                    Deteksi Makanan
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Pilih sumber gambar untuk identifikasi makanan
+                </p>
+
+            </div>
+
+            <button
+            onclick="closeImageOption()"
+            class="
+            w-10 h-10
+            rounded-full
+            hover:bg-gray-100
+            text-gray-500
+            transition
+            ">
+
+                <i class="fa-solid fa-xmark text-lg"></i>
+
+            </button>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="p-6">
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <!-- CAMERA -->
+                <button
+                onclick="openCamera()"
+                class="
+                group
+                border-2 border-[#F4A261]
+                rounded-2xl
+                p-5
+                hover:bg-orange-50
+                transition
+                ">
+
+                    <div
+                    class="
+                    w-14 h-14
+                    mx-auto
+                    rounded-2xl
+                    bg-[#C84C05]
+                    flex items-center justify-center
+                    mb-3
+                    ">
+
+                        <i class="fa-solid fa-camera text-white text-xl"></i>
+
+                    </div>
+
+                    <h3 class="font-semibold text-gray-800">
+                        Kamera
+                    </h3>
+
+                    <p class="text-xs text-gray-500 mt-1">
+                        Ambil foto langsung
+                    </p>
+
+                </button>
+
+                <!-- GALLERY -->
+                <button
+                onclick="openGallery()"
+                class="
+                group
+                border-2 border-gray-200
+                rounded-2xl
+                p-5
+                hover:bg-gray-50
+                transition
+                ">
+
+                    <div
+                    class="
+                    w-14 h-14
+                    mx-auto
+                    rounded-2xl
+                    bg-gray-100
+                    flex items-center justify-center
+                    mb-3
+                    ">
+
+                        <i class="fa-solid fa-images text-gray-700 text-xl"></i>
+
+                    </div>
+
+                    <h3 class="font-semibold text-gray-800">
+                        Galeri
+                    </h3>
+
+                    <p class="text-xs text-gray-500 mt-1">
+                        Pilih dari perangkat
+                    </p>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL CAMERA -->
+<div
+    id="cameraModal"
+    class="
+    hidden
+    fixed
+    inset-0
+    bg-black/70
+    z-[9999]
+    items-center
+    justify-center
+    p-4
+">
+
+    <div class="
+        bg-white
+        rounded-3xl
+        p-5
+        w-full
+        max-w-md
+    ">
+
+        <video
+            id="cameraPreview"
+            autoplay
+            playsinline
+            class="
+            w-full
+            rounded-2xl
+            "
+        ></video>
+
+        <canvas
+            id="cameraCanvas"
+            class="hidden"
+        ></canvas>
+
+        <div class="flex gap-3 mt-4">
+
+            <button
+                onclick="closeCameraModal()"
+                class="
+                flex-1
+                bg-gray-200
+                py-3
+                rounded-2xl
+                font-semibold
+                "
+            >
+                Batal
+            </button>
+
+            <button
+                onclick="captureImage()"
+                class="
+                flex-1
+                bg-[#C84C05]
+                text-white
+                py-3
+                rounded-2xl
+                font-semibold
+                "
+            >
+                Ambil Foto
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- LOADING CNN -->
+<div
+id="loadingModal"
+class="
+fixed inset-0
+bg-black/50
+hidden
+items-center
+justify-center
+z-[99999]
+">
+
+    <div class="
+    bg-white
+    rounded-3xl
+    p-8
+    w-[320px]
+    text-center
+    shadow-2xl
+    ">
+
+        <div class="
+        w-16 h-16
+        mx-auto
+        border-4
+        border-orange-200
+        border-t-[#C84C05]
+        rounded-full
+        animate-spin
+        mb-5
+        "></div>
+
+        <h3 class="
+        text-xl
+        font-bold
+        text-[#C84C05]
+        ">
+            Menganalisis Gambar
+        </h3>
+
+        <p class="
+        text-gray-500
+        text-sm
+        mt-2
+        leading-relaxed
+        ">
+        Sedang menganalisis gambar dan mencocokkan dengan database makanan
+        </p>
+
+    </div>
+
+</div>
+<script>
+    // =========================================
+// HANDLE PREDICT
+// =========================================
+function showLoading(){
+
+document
+.getElementById('loadingModal')
+.classList.remove('hidden')
+
+document
+.getElementById('loadingModal')
+.classList.add('flex')
+}
+
+function hideLoading(){
+
+document
+.getElementById('loadingModal')
+.classList.remove('flex')
+
+document
+.getElementById('loadingModal')
+.classList.add('hidden')
+}
+
+async function handlePredict(e){
+
+const file = e.target.files[0]
+
+if(!file) return
+
+const formData = new FormData()
+showLoading()
+
+formData.append('image', file)
+
+try {
+
+    const response = await fetch('/predict', {
+
+        method: 'POST',
+        body: formData
+
+    })
+
+    const result = await response.json()
+
+    console.log(result)
+
+    // ERROR
+    if(result.error){
+
+        hideLoading()
+        alert(result.error)
+        return
+    }
+
+    // TIDAK DIKENALI
+    if(result.class === 'Tidak_Dikenali'){
+
+        hideLoading()
+        alert('Makanan tidak dikenali')
+        return
+    }
+    if(result.need_variant){
+
+    hideLoading()
+
+    openVariantModal(
+        result.variants,
+        result.image_url
+    )
+
+    return
+    }
+    const makanan = {
+
+        id_makanan:
+        result.id_makanan,
+
+        nama_makanan:
+        result.nama_makanan,
+
+        kalori:
+        result.kalori,
+
+        protein:
+        result.protein,
+
+        lemak:
+        result.lemak,
+
+        karbohidrat:
+        result.karbohidrat
+        }
+
+    // OPEN MODAL
+    hideLoading()
+    openModal(
+
+        makanan.id_makanan,
+
+        makanan.nama_makanan,
+
+        makanan.kalori,
+
+        makanan.protein,
+
+        makanan.lemak,
+
+        makanan.karbohidrat,
+
+        result.image_url
+    )
+
+} catch(err){
+    hideLoading()
+
+    console.log(err)
+
+    alert('Terjadi kesalahan')
+}
+}
+
+// CAMERA
+document
+.getElementById('cameraInput')
+.addEventListener('change', handlePredict)
+
+// GALLERY
+document
+.getElementById('galleryInput')
+.addEventListener('change', handlePredict)
+    function updatePreview() {
+
+const gram =
+parseFloat(
+    document.getElementById('modalJumlah').value
+) || 0
+
+const faktor = gram / 100
+
+const kalori = kaloriAwal * faktor
+const protein = proteinAwal * faktor
+const lemak = lemakAwal * faktor
+const karbo = karboAwal * faktor
+
+document.getElementById('previewKalori')
+.innerText = Math.round(kalori)
+
+document.getElementById('previewProtein')
+.innerText = protein.toFixed(1) + 'g'
+
+document.getElementById('previewLemak')
+.innerText = lemak.toFixed(1) + 'g'
+
+document.getElementById('previewKarbo')
+.innerText = karbo.toFixed(1) + 'g'
+}
+
+    const searchInput =
+    document.getElementById('searchInput');
+    
+    const hasilPencarian =
+    document.getElementById('hasilPencarian');
+    
+    const pagination =
+    document.getElementById('pagination');
+
+    const emptyState =
+    document.getElementById('emptyState');
+    emptyState.classList.remove('hidden');
+    
+    let selectedMakanan = null;
+    
+    
+    // =========================================
+    // SEARCH MAKANAN
+    // =========================================
+    async function loadMakanan(page = 1) {
+    
+        const keyword = searchInput.value.trim();
+    
+        if (keyword === '') {
+    
+            hasilPencarian.innerHTML = '';
+            hasilPencarian.classList.add('hidden');
+    
+            pagination.innerHTML = '';
+            pagination.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            return;
+        }
+    
+        const response = await fetch(
+            `/search_makanan?keyword=${keyword}&page=${page}`
+        );
+    
+        const result = await response.json();
+    
+        const data = result.data;
+    
+        const totalData = result.total_data;
+    
+        const limit = result.limit;
+    
+        const totalPage =
+            Math.ceil(totalData / limit);
+    
+        // RESET
+        hasilPencarian.innerHTML = '';
+        pagination.innerHTML = '';
+    
+        // TIDAK ADA DATA
+        if (data.length === 0) {
+    
+            hasilPencarian.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+    
+            hasilPencarian.innerHTML = `
+                <div class="
+                    text-center
+                    py-8
+                    text-gray-400
+                ">
+                    Makanan tidak ditemukan
+                </div>
+            `;
+    
+            pagination.classList.add('hidden');
+    
+            return;
+        }
+    
+        hasilPencarian.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+    
+        // =====================================
+        // LOOP DATA
+        // =====================================
+        data.forEach(item => {
+    
+            hasilPencarian.innerHTML += `
+    
+            <div
+                onclick="
+                    openModal(
+                        ${item.id_makanan},
+                        '${item.nama_makanan}',
+                        ${item.kalori},
+                        ${item.protein},
+                        ${item.lemak},
+                        ${item.karbohidrat}
+                    )
+                "
+                class="
+                flex items-center justify-between
+                px-5 py-5
+                border-b border-gray-100
+                hover:bg-orange-50
+                transition
+                cursor-pointer
+            ">
+    
+                <div>
+    
+                    <div class="
+                        text-lg
+                        text-gray-800
+                        font-medium
+                    ">
+                        ${item.nama_makanan}
+                    </div>
+    
+                    <div class="text-sm mt-1">
+    
+                        <span class="
+                            text-green-500
+                            font-medium
+                        ">
+                            100 gram
+                        </span>
+    
+                        <span class="text-gray-400">
+                            • ${item.kalori} kkal
+                        </span>
+    
+                    </div>
+    
+                </div>
+    
+                <button
+                    onclick="
+                        event.stopPropagation();
+    
+                        openModal(
+                            ${item.id_makanan},
+                            '${item.nama_makanan}',
+                            ${item.kalori},
+                            ${item.protein},
+                            ${item.lemak},
+                            ${item.karbohidrat}
+                        )
+                    "
+                    class="
+                    w-7 h-7
+                    rounded-full
+                    border-2 border-gray-300
+                    hover:border-[#C84C05]
+                    transition
+                    shrink-0
+                ">
+                </button>
+    
+            </div>
+    
+            `;
+        });
+    
+        // =====================================
+        // PAGINATION
+        // =====================================
+        if (totalPage > 1) {
+    
+            pagination.classList.remove('hidden');
+    
+            let tombol = '';
+    
+            // PREVIOUS
+            tombol += `
+                <button
+                    onclick="loadMakanan(${page - 1})"
+                    ${page == 1 ? 'disabled' : ''}
+                    class="
+                    px-4 py-2 rounded-lg border
+                    bg-white
+                    disabled:opacity-40
+                ">
+                    Sebelumnya
+                </button>
+            `;
+    
+            // =====================================
+// BATAS PAGE (MAX 4)
+// =====================================
+let startPage = page;
+let endPage = page + 3;
+
+// JIKA SUDAH DEKAT AKHIR
+if (endPage > totalPage) {
+
+    endPage = totalPage;
+    startPage = totalPage - 3;
+
+    if (startPage < 1) {
+        startPage = 1;
+    }
+}
+
+// =====================================
+// PAGE NUMBER
+// =====================================
+for (let i = startPage; i <= endPage; i++) {
+
+    tombol += `
+        <button
+            onclick="loadMakanan(${i})"
+            class="
+            px-4 py-2 rounded-lg border
+            ${i == page
+                ? 'bg-[#C84C05] text-white'
+                : 'bg-white'}
+        ">
+            ${i}
+        </button>
+    `;
+}
+    
+            // NEXT
+            tombol += `
+                <button
+                    onclick="loadMakanan(${page + 1})"
+                    ${page == totalPage ? 'disabled' : ''}
+                    class="
+                    px-4 py-2 rounded-lg border
+                    bg-white
+                    disabled:opacity-40
+                ">
+                    Selanjutnya
+                </button>
+            `;
+    
+            pagination.innerHTML = `
+                <div class="
+                    flex items-center gap-2 flex-wrap
+                ">
+                    ${tombol}
+                </div>
+            `;
+    
+        } else {
+    
+            pagination.classList.add('hidden');
+        }
+    }
+    
+    
+    // =========================================
+    // REALTIME SEARCH
+    // =========================================
+    searchInput.addEventListener(
+    'input',
+        () => {
+            loadMakanan(1);
+        }
+    );
+    
+    
+    // =========================================
+    // OPEN MODAL
+    // =========================================
+let kaloriAwal = 0
+let proteinAwal = 0
+let lemakAwal = 0
+let karboAwal = 0
+
+function openModal(
+    id,
+    nama,
+    kalori,
+    protein,
+    lemak,
+    karbohidrat,
+    imageUrl = ''
+){
+
+    selectedMakanan = id;
+
+    document
+    .getElementById('modalEdit')
+    .classList.remove('hidden');
+
+    document
+    .getElementById('modalEdit')
+    .classList.add('flex');
+
+    document
+    .getElementById('modalNama')
+    .innerText = nama;
+
+    const previewImage =
+    document.getElementById('previewImage')
+
+    if(imageUrl){
+
+        previewImage.src = imageUrl
+
+        previewImage.classList.remove('hidden')
+
+    }else{
+
+        previewImage.src = ''
+
+        previewImage.classList.add('hidden')
+    }
+
+    document
+    .getElementById('modalJumlah')
+    .value = 100;
+
+    // SIMPAN DATA ASLI
+    kaloriAwal = parseFloat(kalori) || 0
+    proteinAwal = parseFloat(protein) || 0
+    lemakAwal = parseFloat(lemak) || 0
+    karboAwal = parseFloat(karbohidrat) || 0
+
+    updatePreview()
+}
+function openVariantModal(data, imageUrl){
+
+const list =
+document.getElementById('variantList')
+
+list.innerHTML = ''
+
+data.forEach(item => {
+
+    list.innerHTML += `
+    <button
+        onclick="
+            pilihVariant(
+                ${item.id_makanan},
+                '${item.nama_makanan}',
+                ${item.kalori},
+                ${item.protein},
+                ${item.lemak},
+                ${item.karbohidrat},
+                '${imageUrl}'
+            )
+        "
+        class="
+        w-full
+        p-4
+        border
+        rounded-2xl
+        text-left
+        hover:bg-orange-50
+        transition
+        "
+    >
+        ${item.nama_makanan}
+    </button>
+    `
+})
+
+document
+.getElementById('variantModal')
+.classList.remove('hidden')
+
+document
+.getElementById('variantModal')
+.classList.add('flex')
+}
+function pilihVariant(
+    id,
+    nama,
+    kalori,
+    protein,
+    lemak,
+    karbohidrat,
+    imageUrl
+){
+
+    document
+    .getElementById('variantModal')
+    .classList.add('hidden')
+
+    document
+    .getElementById('variantModal')
+    .classList.remove('flex')
+
+    openModal(
+        id,
+        nama,
+        kalori,
+        protein,
+        lemak,
+        karbohidrat,
+        imageUrl
+    )
+}
+    // =========================================
+    // CLOSE MODAL
+    // =========================================
+    function closeModal() {
+    
+        document
+        .getElementById('modalEdit')
+        .classList.remove('flex');
+    
+        document
+        .getElementById('modalEdit')
+        .classList.add('hidden');
+    }
+    
+    
+    // =========================================
+    // SIMPAN MAKANAN
+    // =========================================
+    async function simpanMakanan() {
+    
+        const jumlah =
+        document.getElementById('modalJumlah').value;
+    
+        const response = await fetch(
+            '/tambah_konsumsi_db',
+            {
+                method: 'POST',
+    
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+    
+                body: JSON.stringify({
+    
+                    id_makanan: selectedMakanan,
+    
+                    waktu_makan:
+                    "{{ waktu_makan }}",
+    
+                    jumlah: jumlah,
+
+                    tanggal:
+                    "{{ tanggal}}"
+                })
+            }
+        );
+    
+        const result = await response.json();
+    
+        if (result.success) {
+    
+            window.location.href =
+            "/pemantauan_gizi?tanggal={{ tanggal}}";
+        }
+    }
+    // =========================================
+// OPEN OPTION MODAL
+// =========================================
+function openImageOption(){
+
+document
+.getElementById('modalImageOption')
+.classList.remove('hidden')
+
+document
+.getElementById('modalImageOption')
+.classList.add('flex')
+}
+
+// =========================================
+let cameraStream = null
+
+// =========================================
+// OPEN CAMERA
+// =========================================
+async function openCamera(){
+
+    closeImageOption()
+
+    try{
+
+        cameraStream =
+        await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                facingMode: "environment"
+            }
+
+        })
+
+        document
+        .getElementById('cameraModal')
+        .classList.remove('hidden')
+
+        document
+        .getElementById('cameraModal')
+        .classList.add('flex')
+
+        document
+        .getElementById('cameraPreview')
+        .srcObject = cameraStream
+
+    }catch(err){
+
+        console.log(err)
+
+        alert("Camera tidak tersedia")
+    }
+}
+
+// =========================================
+// OPEN GALLERY
+// =========================================
+function openGallery(){
+
+closeImageOption()
+
+document
+.getElementById('galleryInput')
+.click()
+}
+
+// =========================================
+// CLOSE OPTION MODAL
+// =========================================
+function closeImageOption(){
+
+document
+.getElementById('modalImageOption')
+.classList.remove('flex')
+
+document
+.getElementById('modalImageOption')
+.classList.add('hidden')
+}
+
+// =========================================
+// CLOSE CAMERA
+// =========================================
+function closeCameraModal(){
+
+document
+.getElementById('cameraModal')
+.classList.remove('flex')
+
+document
+.getElementById('cameraModal')
+.classList.add('hidden')
+
+if(cameraStream){
+
+    cameraStream
+    .getTracks()
+    .forEach(track => track.stop())
+}
+}
+// =========================================
+// CAPTURE IMAGE
+// =========================================
+async function captureImage(){
+
+const video =
+document.getElementById('cameraPreview')
+
+const canvas =
+document.getElementById('cameraCanvas')
+
+const context =
+canvas.getContext('2d')
+
+canvas.width = video.videoWidth
+canvas.height = video.videoHeight
+
+context.drawImage(
+    video,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+)
+
+canvas.toBlob(async function(blob){
+
+    const formData = new FormData()
+
+    formData.append(
+        'image',
+        blob,
+        'capture.jpg'
+    )
+
+    try{
+        showLoading()
+        const response =
+        await fetch('/predict', {
+
+            method: 'POST',
+            body: formData
+        })
+
+        const result =
+        await response.json()
+
+        closeCameraModal()
+        hideLoading()
+
+        if(result.error){
+
+            hideLoading()
+            alert(result.error)
+            return
+        }
+
+        if(result.class === 'Tidak_Dikenali'){
+
+        hideLoading()
+        alert('Makanan tidak dikenali')
+        return
+        }
+
+        const namaMakanan =
+        result.nama_database
+
+        const responseCari =
+        await fetch(
+            `/search_makanan?keyword=${namaMakanan}&page=1`
+        )
+
+        const dataCari =
+        await responseCari.json()
+
+        if(dataCari.data.length === 0){
+
+            hideLoading()
+            alert('Makanan tidak ditemukan')
+            return
+        }
+
+        const makanan =
+        dataCari.data[0]
+
+        openModal(
+
+            makanan.id_makanan,
+
+            makanan.nama_makanan,
+
+            makanan.kalori,
+
+            makanan.protein,
+
+            makanan.lemak,
+
+            makanan.karbohidrat,
+
+            canvas.toDataURL()
+        )
+
+    }catch(err){
+        hideLoading()
+
+        console.log(err)
+
+        alert('Terjadi kesalahan')
+    }
+
+}, 'image/jpeg')
+}
+    </script>
+
+{% endblock %}

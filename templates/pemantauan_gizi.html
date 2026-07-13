@@ -1,0 +1,1718 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Pemantauan Gizi - NutriSnap
+{% endblock %}
+
+{% block content %}
+<style>
+/* ===== MOBILE ===== */
+@media(max-width:640px){
+
+.flatpickr-calendar{
+
+    width:250px !important;
+
+    font-size:12px !important;
+
+}
+
+.flatpickr-months{
+
+    height:36px;
+
+}
+
+.flatpickr-current-month{
+
+    font-size:14px !important;
+
+}
+
+.flatpickr-weekday{
+
+    font-size:10px !important;
+
+}
+
+.flatpickr-day{
+
+    width:28px !important;
+
+    height:28px !important;
+
+    line-height:28px !important;
+
+    max-width:28px !important;
+
+    font-size:12px !important;
+
+}
+
+.flatpickr-prev-month svg,
+.flatpickr-next-month svg{
+
+    width:12px;
+    height:12px;
+
+}
+
+}
+.flatpickr-day.tanggal-berisi{
+
+background:#DCFCE7 !important;
+
+border:2px solid #22C55E !important;
+
+color:#15803D !important;
+
+font-weight:700 !important;
+
+}
+
+.flatpickr-day.tanggal-berisi:hover{
+
+background:#BBF7D0 !important;
+
+}
+
+.flatpickr-day.tanggal-berisi.selected{
+
+background:#C84C05 !important;
+
+color:white !important;
+
+border:2px solid #22C55E !important;
+
+}
+
+.flatpickr-day.today{
+
+border:2px solid #C84C05 !important;
+
+}
+
+.flatpickr-day.selected{
+
+background:#C84C05 !important;
+
+color:white !important;
+}
+
+.flatpickr-day.selected{
+    background:#C84C05 !important;
+    border-color:#C84C05 !important;
+    color:white !important;
+}
+.flatpickr-calendar{
+
+z-index:99999 !important;
+
+}
+
+.flatpickr-calendar.open{
+
+display:block !important;
+
+}
+
+.flatpickr-input{
+
+cursor:pointer;
+
+}
+</style>
+
+<div class="bg-[#f7f3ef] min-h-screen flex flex-col">
+
+    {% include 'includes/navbar.html' %}
+
+    <div class="max-w-6xl mx-auto w-full px-5 pt-28 pb-12">
+
+        <!-- CARD HARI -->
+        <div class="bg-[#F7A06A] rounded-[20px] p-5 shadow-sm mb-5">
+
+            <div class="flex items-center justify-between mb-8">
+
+                <div>
+            
+                    <h2 class="
+                    text-[#C84C05]
+                    text-base
+                    sm:text-lg
+                    md:text-xl
+                    font-bold
+                    leading-tight
+                    ">
+                        {{ label_hari }}
+                    </h2>
+
+                    <p class="
+                    text-[#A64B00]
+                    text-xs
+                    sm:text-sm
+                    md:text-base
+                    mt-1
+                    leading-tight
+                    ">
+                        {{ tanggal_indonesia }}
+                    </p>
+            
+                </div>
+
+                <button
+                    onclick="openCalendar()"
+                    class="w-12 h-12 rounded-full bg-[#C84C05]
+                    flex items-center justify-center
+                    hover:scale-105 transition"
+                >
+
+                    <i class="fa-solid fa-calendar-days text-white text-[20px]"></i>
+
+                </button>
+
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 sm:gap-2 md:gap-3 text-center">
+
+                {% for hari in minggu %}
+            
+                <a
+                    href="/pemantauan_gizi?tanggal={{ hari.tanggal }}"
+                    class="flex flex-col items-center gap-2"
+                >
+            
+                {% if hari.aktif %}
+
+                <div
+                    class="w-10 h-10
+sm:w-12 sm:h-12
+md:w-14 md:h-14 rounded-full bg-[#C84C05]
+                    flex items-center justify-center shadow-sm"
+                >
+
+                    <i class="fas fa-check text-white text-sm
+                        sm:text-lg
+                        md:text-xl"></i>
+
+                </div>
+
+                {% else %}
+
+                <div
+                    class="w-10 h-10
+                            sm:w-12 sm:h-12
+                            md:w-14 md:h-14 rounded-full border-2 border-[#C84C05]
+                                                bg-[#F7A06A]
+                    flex items-center justify-center"
+                >
+
+                    {% if hari.sudah_isi %}
+                        <i class="fas fa-check text-green-600 text-xl"></i>
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+                <p class="
+                text-[#A64B00]
+                text-[11px]
+                sm:text-[13px]
+                md:text-base
+                font-medium
+                leading-tight
+                ">
+                        {{ hari.nama }}
+                    </p>
+            
+                </a>
+            
+                {% endfor %}
+            
+            </div>
+
+            </div>
+
+        <!-- WAKTU MAKAN -->
+        <div class="space-y-3 mb-10">
+
+            {% set data_waktu = [
+                {
+                    'id':'pagi',
+                    'title':'Makan Pagi',
+                    'icon':'pagi.png',
+                    'url':'/tambah_konsumsi/makan_pagi?tanggal=' + tanggal,
+                    'items': konsumsi['pagi'],
+                    'total': total_pagi
+                },
+                {
+                    'id':'siang',
+                    'title':'Makan Siang',
+                    'icon':'siang.png',
+                    'url':'/tambah_konsumsi/makan_siang?tanggal=' + tanggal,
+                    'items': konsumsi['siang'],
+                    'total': total_siang
+                },
+                {
+                    'id':'malam',
+                    'title':'Makan Malam',
+                    'icon':'malam.png',
+                    'url':'/tambah_konsumsi/makan_malam?tanggal=' + tanggal,
+                    'items': konsumsi['malam'],
+                    'total': total_malam
+                },
+                {
+                    'id':'camilan',
+                    'title':'Camilan / Lainnya',
+                    'icon':'cemilan.png',
+                    'url':'/tambah_konsumsi/camilan?tanggal=' + tanggal,
+                    'items': konsumsi['camilan'],
+                    'total': total_camilan
+                }
+            ] %}
+
+            {% for waktu in data_waktu %}
+
+            <div
+                class="bg-white border border-[#E88A4A]
+                rounded-xl shadow-sm overflow-hidden">
+
+                <!-- HEADER -->
+                <div class="px-4 py-3">
+
+                    <div class="flex items-start justify-between">
+
+                        <!-- KIRI -->
+                        <div class="flex items-center gap-4">
+
+                            <img
+                                src="{{ url_for('static', filename='images/' + waktu.icon) }}"
+                                class="w-6 h-6 object-contain"
+                            >
+
+                            <div>
+
+                                <h3 class="text-lg font-semibold text-[#C84C05]">
+                                    {{ waktu.title }}
+                                </h3>
+
+                                {% if waktu['items']|length > 0 %}
+
+                                <p class="text-gray-500 text-sm mt-1">
+                                    {{ waktu['items']|length }} item
+                                </p>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <!-- KANAN -->
+                        <div class="flex items-center gap-5">
+
+                            {% if waktu.total > 0 %}
+
+                            <div class="text-right">
+
+                                <h3 class="text-lg font-semibold text-[#C84C05] leading-none">
+                                    {{ waktu.total|int }}
+                                </h3>
+
+                                <p class="text-gray-500 text-xs">
+                                    Kalori
+                                </p>
+
+                            </div>
+
+                            {% endif %}
+
+                            <a
+                                href="{{ waktu.url }}"
+                                class="
+                                text-2xl font-semibold text-[#C84C05]
+                                hover:scale-110 transition
+                                ">
+
+                                +
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    {% if waktu['items']|length > 0 %}
+
+                    <button
+                        onclick="toggleDropdown('{{ waktu.id }}')"
+                        class="mt-4 text-gray-500 flex items-center gap-2">
+
+                        Lihat Detail
+
+                        <span id="icon-{{ waktu.id }}">
+                            ▼
+                        </span>
+
+                    </button>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- DETAIL -->
+                {% if waktu['items']|length > 0 %}
+
+                <div
+                    id="dropdown-{{ waktu.id }}"
+                    class="hidden border-t border-gray-200">
+
+                    {% for item in waktu['items'] %}
+
+        <div
+        class="px-6 py-3 flex items-center justify-between
+        border-b border-gray-100 last:border-b-0">
+
+    <!-- KIRI -->
+    <div>
+
+        <h4 class="text-[16px] font-semibold text-gray-700">
+            {{ item.nama }}
+        </h4>
+
+        <p class="text-[13px] text-gray-500">
+            {{ item.jumlah|int }} gram
+        </p>
+
+        <!-- BUTTON EDIT -->
+        <button
+        onclick="openModal(
+            '{{ item.id_konsumsi }}',
+            '{{ item.nama }}',
+            '{{ item.jumlah }}',
+            '{{ item.kalori_asli }}',
+            '{{ item.lemak_asli }}',
+            '{{ item.protein_asli }}',
+            '{{ item.karbohidrat_asli }}'
+        )"
+        class="text-[#C84C05] text-[13px] mt-1 hover:underline">
+
+                    Edit / Hapus
+
+                </button>
+
+            </div>
+
+    <!-- KANAN -->
+    <h4 class="text-[16px] font-semibold text-gray-700">
+        {{ item.kalori|int }}
+    </h4>
+
+</div>
+
+{% endfor %}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+         <!-- RINGKASAN -->
+<div class="grid md:grid-cols-2 gap-4 items-stretch">
+
+    <!-- CARD KIRI -->
+    <div class="bg-white rounded-[20px] p-6 shadow-sm">
+
+        <h2 class="text-[18px] font-bold text-[#C84C05] mb-3">
+            Ringkasan Konsumsi
+        </h2>
+
+        <div class="space-y-2">
+
+            <div class="flex justify-between items-center">
+                <span class="text-[14px] text-gray-600">
+                    Minimum Kalori (BMR)
+                </span>
+
+                <span class="text-[15px] font-medium text-[#C84C05]">
+                    {{ bmr }}
+                </span>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <span class="text-[14px] text-gray-600">
+                    Konsumsi Kalori
+                </span>
+
+                <span class="text-[15px] font-medium text-[#C84C05]">
+                    {{ total_kalori }}
+                </span>
+            </div>
+
+            <div class="flex justify-between items-center border-b pb-4">
+
+                <span class="text-[14px] text-gray-600">
+                    Maksimum Kalori (TDEE)
+                </span>
+
+                <span class="text-[15px] font-medium text-gray-700">
+                    {{ tdee }}
+                </span>
+
+            </div>
+
+            <div class="flex justify-between items-center">
+
+                <span class="text-[14px] text-gray-600">
+                    Status Kalori
+                </span>
+
+                {% if not ada_konsumsi %}
+
+                <span class="font-medium text-gray-500">
+                    Belum ada data
+                </span>
+
+                {% elif status_kalori == 'dibawah_bmr' %}
+
+                <span class="text-[15px] font-medium text-red-500">
+                    Di bawah BMR
+                </span>
+
+                {% elif status_kalori == 'defisit' %}
+
+                <span class="text-[15px] font-medium text-yellow-500">
+                    Defisit
+                </span>
+
+                {% elif status_kalori == 'surplus' %}
+
+                <span class="text-[15px] font-medium text-orange-500">
+                    Surplus
+                </span>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+        <div class="mt-8 space-y-4">
+
+            <div class="flex justify-between">
+
+                <span class="text-[14px] text-gray-600">
+                    Lemak
+                </span>
+
+                <span class="text-[14px] font-medium text-gray-700">
+                    {{ total_lemak }}g / {{ lemak_kebutuhan|round(1) }}g
+                </span>
+
+            </div>
+
+            <div class="flex justify-between">
+
+                <span class="text-[14px] text-gray-600">
+                    Protein
+                </span>
+
+                <span class="text-[14px] font-medium text-gray-700">
+                    {{ total_protein }}g / {{ protein_kebutuhan|round(1) }}g
+                </span>
+
+            </div>
+
+            <div class="flex justify-between">
+
+                <span class="text-[14px] text-gray-600">
+                    Karbohidrat
+                </span>
+
+                <span class="text-[14px] font-medium text-gray-700">
+                    {{ total_karbohidrat }}g / {{ karbohidrat_kebutuhan|round(1) }}g
+                </span>
+
+            </div>
+            <p class="mt-6 text-xs text-gray-400 leading-relaxed">
+    Informasi di atas disesuaikan dengan kebutuhan energi dan gizi harian Anda, cara perhitungan tersebut dapat dilihat pada Panduan Gizi NutriSnap.
+</p>
+        </div>
+
+    </div>
+
+   <!-- CARD KANAN -->
+<div class="bg-white rounded-[20px] p-6 shadow-sm">
+
+    <!-- CHART KALORI -->
+    <div class="relative w-[135px] h-[135px] mx-auto">
+
+        <canvas id="kaloriChart"></canvas>
+
+        <div
+            class="absolute inset-0 flex flex-col
+            items-center justify-center"
+        >
+
+            <h3 class="text-[26px] font-semibold text-[#C84C05] leading-none">
+                {{ total_kalori }}
+            </h3>
+
+            <p class="text-gray-500 text-xs mt-1">
+                Kalori Konsumsi
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MACRO -->
+    <div class="mt-4">
+
+        <div class="flex items-center justify-between gap-3">
+
+            <div class="flex-1">
+
+                <div class="space-y-2">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-3 h-3 rounded-full bg-[#3498DB]"></div>
+
+                        <span class="text-[13px] text-gray-700">
+                            Lemak: {{ persen_pie_lemak }}%
+                        </span>
+
+                    </div>
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-3 h-3 rounded-full bg-[#1ABC9C]"></div>
+
+                        <span class="text-[13px] text-gray-700">
+                            Protein: {{ persen_pie_protein }}%
+                        </span>
+
+                    </div>
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-3 h-3 rounded-full bg-[#E74C3C]"></div>
+
+                        <span class="text-[13px] text-gray-700">
+                            Karbohidrat: {{ persen_pie_karbohidrat }}%
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="w-[85px] h-[85px]">
+
+                <canvas id="macroChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <p class="text-gray-400 text-xs leading-relaxed mt-8">
+
+            Persentase distribusi makronutrien berdasarkan total kalori harian pengguna.
+        
+        </p>
+    </div>
+
+</div>
+</div>
+    
+            <!-- BUTTON EVALUASI -->
+            <div class="mt-10 mb-10 flex justify-center">
+
+                <button
+                    onclick="openEvaluasi()"
+                    class="
+                    min-w-[220px]
+                    bg-[#C84C05]
+                    hover:bg-[#a63e03]
+                    text-white
+                    py-3
+                    rounded-xl
+                    text-sm
+                    font-semibold
+                    shadow-md
+                    hover:shadow-lg
+                    transition-all duration-200"
+                >
+            
+                    Lihat Evaluasi Gizi
+            
+                </button>
+            
+            </div>
+
+<!-- MODAL EVALUASI -->
+<div
+id="evaluasiModal"
+class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4"
+>
+
+<div class="
+bg-white
+rounded-[28px]
+p-8
+w-full
+max-w-[580px]
+shadow-2xl
+max-h-[70vh]
+overflow-y-auto scrollbar-thin">
+
+        <!-- HEADER -->
+<div class="flex items-center justify-between mb-5">
+
+    <div>
+
+        <h2 class="text-2xl font-bold text-[#C84C05]">
+            Evaluasi Gizi
+        </h2>
+
+        <p class="text-sm text-gray-500 mt-1">
+            Analisis konsumsi nutrisi harian Anda
+        </p>
+
+    </div>
+
+    <button
+        onclick="closeEvaluasi()"
+        class="
+        w-10 h-10
+        rounded-full
+        hover:bg-gray-100
+        text-gray-500
+        text-xl"
+    >
+    <i class="fa-solid fa-xmark"></i>
+    </button>
+
+</div>
+<div class="
+bg-[#FFF4EC]
+border border-[#F7A06A]
+rounded-xl
+px-4 py-3
+mb-5
+shadow-sm">
+
+    <div class="flex items-center gap-4">
+
+        <div class="
+        w-11 h-11
+        rounded-full
+        bg-[#C84C05]
+        flex items-center justify-center">
+
+            <i class="fas fa-chart-line text-white"></i>
+
+        </div>
+
+        <div>
+
+            <h3 class="font-bold text-[#C84C05] text-lg">
+                Ringkasan Hari Ini
+            </h3>
+
+            <p class="text-gray-600 text-sm">
+                {{ total_kalori }} kkal dikonsumsi dari target harian {{ tdee }} kkal
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- BELUM ADA KONSUMSI -->
+{% if not ada_konsumsi %}
+
+<div
+class="
+bg-[#FFF8F3]
+border border-[#F7A06A]
+rounded-2xl
+p-8
+text-center">
+
+    <div class="
+    w-20 h-20
+    rounded-full
+    bg-[#FFE6D5]
+    flex items-center justify-center
+    mx-auto mb-5">
+
+        <i class="fas fa-utensils text-[#C84C05] text-3xl"></i>
+
+    </div>
+
+    <h3 class="
+    text-2xl
+    font-bold
+    text-[#C84C05]
+    mb-2">
+
+        Belum Ada Data Konsumsi
+
+    </h3>
+
+    <p class="text-gray-500">
+
+        Tambahkan makanan yang dikonsumsi terlebih dahulu untuk mendapatkan evaluasi gizi.
+
+    </p>
+
+</div>
+
+<!-- ADA EVALUASI -->
+{% elif hasil_evaluasi|length > 0 %}
+
+<div class="space-y-4 mb-6">
+
+    {% for evaluasi in hasil_evaluasi %}
+
+    <div
+        class="
+        bg-white
+        border-l-4
+        border-orange-500
+        shadow-sm
+        rounded-xl
+        p-4">
+
+        <div class="flex items-start gap-3">
+
+            <i class="
+            fas fa-circle-exclamation
+            text-orange-500
+            mt-1">
+            </i>
+
+            <p class="text-gray-700 text-[15px] leading-relaxed">
+                {{ evaluasi }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- REKOMENDASI -->
+{% if rekomendasi_makanan['protein']|length > 0 %}
+
+<div
+    class="bg-[#fff8f3]
+    border border-[#F7A06A]
+    rounded-xl p-5 mb-5"
+>
+
+    <h3 class="text-[#C84C05] text-lg font-bold mb-2">
+        Rekomendasi Protein
+    </h3>
+
+    <p class="text-gray-500 mb-4">
+        Berikut makanan yang dapat membantu memenuhi kebutuhan protein harian Anda.
+    </p>
+
+    <div class="space-y-3">
+
+        {% for item in rekomendasi_makanan['protein'] %}
+
+        <div
+        class="
+        bg-white
+        border border-[#f0d2bf]
+        rounded-xl
+        px-4 py-4
+        hover:shadow-md
+        transition"
+        >
+
+            <p class="font-semibold text-gray-800 text-[15px]">
+                {{ item.nama }}
+            </p>
+
+            <p class="text-sm text-gray-500 mt-1 leading-relaxed">
+                {{ item.deskripsi }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% if rekomendasi_makanan['lemak']|length > 0 %}
+
+<div
+    class="bg-[#fff8f3]
+    border border-[#F7A06A]
+    rounded-xl p-5 mb-5"
+>
+
+    <h3 class="text-[#C84C05] text-lg font-bold mb-2">
+        Rekomendasi Lemak
+    </h3>
+
+    <p class="text-gray-500 mb-4">
+        Berikut makanan yang dapat membantu memenuhi kebutuhan lemak harian Anda.
+    </p>
+
+    <div class="space-y-3">
+
+        {% for item in rekomendasi_makanan['lemak'] %}
+
+        <div
+        class="
+        bg-white
+        border border-[#f0d2bf]
+        rounded-xl
+        px-4 py-4
+        hover:shadow-md
+        transition"
+        >
+
+            <p class="font-semibold text-gray-800 text-[15px]">
+                {{ item.nama }}
+            </p>
+
+            <p class="text-sm text-gray-500 mt-1 leading-relaxed">
+                {{ item.deskripsi }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% if rekomendasi_makanan['karbohidrat']|length > 0 %}
+
+<div
+    class="bg-[#fff8f3]
+    border border-[#F7A06A]
+    rounded-xl p-5 mb-5"
+>
+
+    <h3 class="text-[#C84C05] text-lg font-bold mb-2">
+        Rekomendasi Karbohidrat
+    </h3>
+
+    <p class="text-gray-500 mb-4">
+        Berikut makanan yang dapat membantu memenuhi kebutuhan karbohidrat harian Anda.
+    </p>
+
+    <div class="space-y-3">
+
+        {% for item in rekomendasi_makanan['karbohidrat'] %}
+
+        <div
+        class="
+        bg-white
+        border border-[#f0d2bf]
+        rounded-xl
+        px-4 py-4
+        hover:shadow-md
+        transition"
+        >
+
+            <p class="font-semibold text-gray-800 text-[15px]">
+                {{ item.nama }}
+            </p>
+
+            <p class="text-sm text-gray-500 mt-1 leading-relaxed">
+                {{ item.deskripsi }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+{% if rekomendasi_makanan['kalori_kurang']|length > 0 %}
+
+<div class="bg-[#fff8f3] border border-[#F7A06A] rounded-xl p-5 mb-5">
+
+    <h3 class="text-[#C84C05] text-lg font-bold mb-2">
+        Rekomendasi Kalori Kurang
+    </h3>
+
+    <p class="text-gray-500 mb-4">
+        Berikut makanan yang dapat membantu memenuhi kebutuhan energi harian Anda.
+    </p>
+
+    <div class="space-y-3">
+
+        {% for item in rekomendasi_makanan['kalori_kurang'] %}
+
+        <div class="bg-white border border-[#f0d2bf] rounded-xl px-4 py-4">
+
+            <p class="font-semibold text-gray-800">
+                {{ item.nama }}
+            </p>
+
+            <p class="text-sm text-gray-500 mt-1">
+                {{ item.deskripsi }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+{% if rekomendasi_makanan['kalori_lebih']|length > 0 %}
+
+<div class="bg-[#fff8f3] border border-[#F7A06A] rounded-xl p-5 mb-5">
+
+    <h3 class="text-[#C84C05] text-lg font-bold mb-2">
+        Rekomendasi Kalori Berlebih
+    </h3>
+
+    <p class="text-gray-500 mb-4">
+        Berikut pilihan makanan yang lebih ringan untuk membantu mengontrol asupan energi harian.
+    </p>
+
+    <div class="space-y-3">
+
+        {% for item in rekomendasi_makanan['kalori_lebih'] %}
+
+        <div class="bg-white border border-[#f0d2bf] rounded-xl px-4 py-4">
+
+            <p class="font-semibold text-gray-800">
+                {{ item.nama }}
+            </p>
+
+            <p class="text-sm text-gray-500 mt-1">
+                {{ item.deskripsi }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+<!-- SUDAH CUKUP -->
+{% else %}
+
+<div
+class="
+bg-green-50
+border border-green-300
+rounded-2xl
+p-8
+text-center">
+
+    <div class="
+    w-20 h-20
+    rounded-full
+    bg-green-100
+    flex items-center justify-center
+    mx-auto mb-5">
+
+        <i class="
+        fas fa-circle-check
+        text-green-600
+        text-4xl"></i>
+
+    </div>
+
+    <h3 class="
+    text-2xl
+    font-bold
+    text-green-700">
+
+        Gizi Harian Sudah Terpenuhi
+
+    </h3>
+
+    <p class="text-green-600 mt-2">
+
+        Pertahankan pola makan sehat Anda.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+<div class="mt-6">
+
+    <button
+        onclick="closeEvaluasi()"
+        class="
+        w-full
+        bg-[#C84C05]
+        hover:bg-[#a63e03]
+        text-white
+        py-3
+        rounded-xl
+        font-semibold
+        transition
+        shadow-sm
+        hover:shadow-md">
+
+        Tutup Evaluasi
+
+    </button>
+
+</div>
+    </div>
+
+</div>
+
+<!-- MODAL EDIT -->
+<div
+id="editModal"
+class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50"
+>
+
+    <div class="bg-white rounded-[24px] p-6 w-[360px] shadow-xl">
+
+        <h2 class="text-2xl font-semibold text-[#C84C05] mb-5">
+            Edit Konsumsi
+        </h2>
+
+        <input type="hidden" id="id_konsumsi">
+        <input type="hidden" id="kalori_awal">
+        <input type="hidden" id="protein_awal">
+        <input type="hidden" id="lemak_awal">
+        <input type="hidden" id="karbo_awal">
+
+        <!-- NAMA -->
+        <div class="mb-4">
+
+            <p
+                id="nama_makanan"
+                class="text-lg font-semibold text-gray-700">
+            </p>
+
+        </div>
+
+        <!-- GRAM -->
+        <div class="mb-6">
+
+            <label class="block mb-2 text-sm text-gray-500">
+                Jumlah Gram
+            </label>
+
+            <input
+                type="number"
+                id="jumlah_gram"
+                oninput="updateNutrisi()"
+                class="w-full border border-gray-200 rounded-xl px-4 py-2.5 outline-none focus:border-[#C84C05]"
+            >
+
+        </div>
+        <!-- INFO NUTRISI -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+
+    <div class="bg-gray-100 rounded-xl p-3 text-center">
+
+        <p class="text-gray-500 text-xs">
+            Kalori
+        </p>
+
+        <h3
+            id="preview_kalori"
+            class="text-lg font-semibold text-[#C84C05]">
+            0
+        </h3>
+
+    </div>
+
+    <div class="bg-gray-100 rounded-xl p-3 text-center">
+
+        <p class="text-gray-500 text-xs">
+            Protein
+        </p>
+
+        <h3
+        id="preview_protein"
+        class="text-lg font-semibold text-[#1ABC9C]">
+            0g
+        </h3>
+
+    </div>
+
+    <div class="bg-gray-100 rounded-xl p-3 text-center">
+
+        <p class="text-gray-500 text-xs">
+            Lemak
+        </p>
+
+        <h3
+            id="preview_lemak"
+            class="text-lg font-semibold text-[#3498DB]">
+            0g
+        </h3>
+
+    </div>
+
+    <div class="bg-gray-100 rounded-xl p-3 text-center">
+
+        <p class="text-gray-500 text-xs">
+            Karbohidrat
+        </p>
+
+        <h3
+            id="preview_karbo"
+            class="text-lg font-semibold text-[#E74C3C]">
+            0g
+        </h3>
+
+    </div>
+
+</div>
+        <!-- BUTTON -->
+        <div class="flex gap-3">
+
+            <button
+                onclick="hapusKonsumsi()"
+                class="flex-1 bg-red-500 hover:bg-red-600
+                text-white py-2.5 rounded-xl text-sm font-semibold">
+
+                Hapus
+
+            </button>
+
+            <button
+                onclick="simpanEdit()"
+                class="flex-1 bg-green-500 hover:bg-green-600
+                text-white py-2.5 rounded-xl text-sm font-semibold">
+
+                Simpan
+
+            </button>
+
+        </div>
+
+        <!-- CLOSE -->
+        <button
+            onclick="closeModal()"
+            class="mt-3 w-full text-sm text-gray-500">
+
+            Tutup
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MODAL KALENDER -->
+<div
+id="calendarModal"
+class="fixed inset-0 bg-black/40 hidden items-center justify-center z-[9999]"
+>
+
+<div class="
+bg-white
+rounded-[24px]
+p-4
+sm:p-6
+w-[92vw]
+max-w-[300px]
+sm:max-w-[380px]
+shadow-2xl
+">
+
+        <!-- HEADER -->
+        <div class="flex items-center justify-between mb-6">
+
+            <h2 class="text-xl font-semibold text-[#C84C05]">
+                Pilih Tanggal
+            </h2>
+
+            <button
+                onclick="closeCalendar()"
+                class="text-2xl text-gray-500"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <!-- INPUT DATE -->
+        <div class="relative">
+
+            <input
+                type="text"
+                id="tanggalPicker"
+                readonly
+                autocomplete="off"
+                value="{{ tanggal }}"
+                class="
+                w-full border border-gray-200
+                rounded-xl pl-12 pr-4 py-3 sm:py-4 text-sm 
+                sm:text-base outline-none
+                focus:border-[#C84C05]"
+            >
+        
+            <i class="
+                fa-solid fa-calendar-days
+                absolute left-4 top-1/2
+                -translate-y-1/2
+                text-[#C84C05]
+                text-lg
+                pointer-events-none">
+            </i>
+        
+        </div>
+
+        <!-- BUTTON -->
+        <button
+            onclick="pilihTanggal()"
+            class="w-full mt-6 bg-[#C84C05]
+            hover:bg-[#a63e03]
+            text-white py-4 rounded-xl
+            text-lg font-semibold transition"
+        >
+            Lihat Data
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    const tanggalTerisi = {{ tanggal_terisi|tojson }};
+    </script>
+
+<script>
+
+    function toggleDropdown(id) {
+    
+        const dropdown = document.getElementById('dropdown-' + id)
+        const icon = document.getElementById('icon-' + id)
+    
+        dropdown.classList.toggle('hidden')
+    
+        if (dropdown.classList.contains('hidden')) {
+    
+            icon.innerHTML = '▼'
+    
+        } else {
+    
+            icon.innerHTML = '▲'
+        }
+    }
+    
+    function openModal(
+    id,
+    nama,
+    jumlah,
+    kalori,
+    lemak,
+    protein,
+    karbohidrat
+) {
+
+    document.getElementById('editModal')
+    .classList.remove('hidden')
+
+    document.getElementById('editModal')
+    .classList.add('flex')
+
+    document.getElementById('id_konsumsi').value = id
+
+    document.getElementById('nama_makanan').innerText = nama
+
+    document.getElementById('jumlah_gram').value = jumlah
+
+    // SIMPAN DATA AWAL
+    document.getElementById('kalori_awal').value = kalori
+
+    document.getElementById('lemak_awal').value = lemak
+
+    document.getElementById('protein_awal').value = protein
+
+    document.getElementById('karbo_awal').value = karbohidrat
+
+    updateNutrisi()
+}
+    
+    function closeModal() {
+    
+        document.getElementById('editModal')
+        .classList.remove('flex')
+    
+        document.getElementById('editModal')
+        .classList.add('hidden')
+    }
+    
+    function simpanEdit() {
+    
+        const id = document.getElementById('id_konsumsi').value
+    
+        const jumlah = document.getElementById('jumlah_gram').value
+    
+        fetch('/edit_konsumsi', {
+    
+            method: 'POST',
+    
+            headers: {
+                'Content-Type': 'application/json'
+            },
+    
+            body: JSON.stringify({
+                id_konsumsi: id,
+                jumlah: jumlah
+            })
+    
+        })
+        .then(response => response.json())
+    
+        .then(data => {
+
+            if (data.success) {
+
+                window.location.href =
+                "/pemantauan_gizi?tanggal={{ tanggal }}"
+            }
+        })
+    }
+    
+    function hapusKonsumsi() {
+    
+        const id = document.getElementById('id_konsumsi').value
+    
+        fetch('/hapus_konsumsi', {
+    
+            method: 'POST',
+    
+            headers: {
+                'Content-Type': 'application/json'
+            },
+    
+            body: JSON.stringify({
+                id_konsumsi: id
+            })
+    
+        })
+        .then(response => response.json())
+    
+        .then(data => {
+
+            if (data.success) {
+
+                window.location.href =
+                "/pemantauan_gizi?tanggal={{ tanggal }}"
+            }
+        })
+    }
+
+    function updateNutrisi() {
+
+    const gram =
+    parseFloat(
+        document.getElementById('jumlah_gram').value
+    ) || 0
+
+    const kaloriAwal =
+    parseFloat(
+        document.getElementById('kalori_awal')
+        .value
+        .replace(',', '.')
+    ) || 0
+
+    const proteinAwal =
+    parseFloat(
+        document.getElementById('protein_awal')
+        .value
+        .replace(',', '.')
+    ) || 0
+
+    const lemakAwal =
+    parseFloat(
+        document.getElementById('lemak_awal')
+        .value
+        .replace(',', '.')
+    ) || 0
+
+    const karboAwal =
+    parseFloat(
+        document.getElementById('karbo_awal')
+        .value
+        .replace(',', '.')
+    ) || 0
+
+    // HITUNG
+    const faktor = gram / 100
+
+    const kalori = kaloriAwal * faktor
+    const protein = proteinAwal * faktor
+    const lemak = lemakAwal * faktor
+    const karbo = karboAwal * faktor
+
+    // TAMPILKAN
+    document.getElementById('preview_kalori')
+    .innerText = Math.round(kalori)
+
+    document.getElementById('preview_protein')
+    .innerText = protein.toFixed(1) + 'g'
+
+    document.getElementById('preview_lemak')
+    .innerText = lemak.toFixed(1) + 'g'
+
+    document.getElementById('preview_karbo')
+    .innerText = karbo.toFixed(1) + 'g'
+}
+
+function openCalendar() {
+
+document.getElementById('calendarModal')
+.classList.remove('hidden')
+
+document.getElementById('calendarModal')
+.classList.add('flex')
+}
+
+function closeCalendar() {
+
+document.getElementById('calendarModal')
+.classList.remove('flex')
+
+document.getElementById('calendarModal')
+.classList.add('hidden')
+}
+
+function pilihTanggal() {
+
+const tanggal =
+document.getElementById('tanggalPicker').value
+
+window.location.href =
+`/pemantauan_gizi?tanggal=${tanggal}`
+}
+function openEvaluasi() {
+
+document.getElementById('evaluasiModal')
+.classList.remove('hidden')
+
+document.getElementById('evaluasiModal')
+.classList.add('flex')
+}
+
+function closeEvaluasi() {
+
+document.getElementById('evaluasiModal')
+.classList.remove('flex')
+
+document.getElementById('evaluasiModal')
+.classList.add('hidden')
+}
+const kaloriCtx =
+document.getElementById('kaloriChart');
+
+if (kaloriCtx) {
+
+    const kalori = {{ total_kalori }};
+const target = {{ tdee }};
+
+const persenKalori =
+    Math.min((kalori / target) * 100, 100);
+
+new Chart(kaloriCtx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        datasets: [{
+
+            data: [
+                persenKalori,
+                100 - persenKalori
+            ],
+
+            backgroundColor: [
+                '#C84C05',
+                '#E5E7EB'
+            ],
+
+            borderWidth: 0
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        cutout: '78%',
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+
+    }
+
+});
+
+}
+
+const ctx = document.getElementById('macroChart');
+
+if (ctx) {
+
+    const dataMacro = [
+        {{ persen_pie_lemak }},
+        {{ persen_pie_protein }},
+        {{ persen_pie_karbohidrat }}
+    ];
+
+    const total = dataMacro.reduce((a, b) => a + b, 0);
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: [
+            'Lemak',
+            'Protein',
+            'Karbohidrat'
+        ],
+
+        datasets: [{
+
+            data: total === 0
+                ? [1]
+                : dataMacro,
+
+            backgroundColor: total === 0
+                ? ['#D9D9D9']
+                : [
+                    '#3498DB',
+                    '#1ABC9C',
+                    '#E74C3C'
+                ],
+
+            borderWidth: 0
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        cutout: '72%',
+
+        plugins: {
+
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+
+                enabled: total !== 0,
+
+                callbacks: {
+
+                    label: function(context) {
+
+                        if (total === 0) {
+                            return '';
+                        }
+
+                        return context.label + ': ' +
+                               context.parsed.toFixed(1) + '%';
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+}
+
+flatpickr("#tanggalPicker",{
+
+disableMobile:true,
+
+clickOpens:true,
+
+allowInput:false,
+
+static:true,
+
+dateFormat:"Y-m-d",
+
+defaultDate:"{{ tanggal }}",
+
+onDayCreate:function(dObj,dStr,fp,dayElem){
+
+    const date =
+        dayElem.dateObj.getFullYear()+"-"+
+        String(dayElem.dateObj.getMonth()+1).padStart(2,"0")+"-"+
+        String(dayElem.dateObj.getDate()).padStart(2,"0");
+
+    if(tanggalTerisi.includes(date)){
+        dayElem.classList.add("tanggal-berisi");
+    }
+
+}
+
+});
+    </script>
+
+{% endblock %}

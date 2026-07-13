@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Login Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body{
+        overflow-x:hidden;
+        touch-action:pan-y;
+        }
+        </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+class="
+min-h-screen
+flex
+items-center
+justify-center
+bg-[#F8F4EF]
+font-[Poppins]
+"
+>
+
+<!-- FLASH MESSAGE -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+
+        <div
+            class="
+                fixed top-6 left-1/2 -translate-x-1/2
+                bg-red-500 text-white
+                px-6 py-3
+                rounded-2xl
+                shadow-xl
+                font-medium
+                z-50
+            "
+        >
+            {{ message }}
+        </div>
+
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<!-- LOGIN CARD -->
+<form
+method="POST"
+class="
+bg-white
+w-[360px]
+rounded-[28px]
+px-7
+py-6
+border border-[#eee7df]
+shadow-[0_15px_40px_rgba(0,0,0,0.08)]
+"
+>
+
+<!-- APP NAME -->
+<h1 class="text-center text-[30px] font-bold leading-none mb-2 tracking-tight">
+
+    <span class="text-slate-900">
+        Nutri
+    </span>
+
+    <span class="text-[#F26522]">
+        Snap
+    </span>
+
+</h1>
+<div class="flex items-center my-4">
+
+    <div class="flex-1 h-px bg-gray-200"></div>
+
+    <div
+        class="
+        mx-4
+        w-2.5
+        h-2.5
+        rounded-full
+        bg-[#F26522]
+        "
+    ></div>
+
+    <div class="flex-1 h-px bg-gray-200"></div>
+
+</div>
+
+<h2 class="text-center text-[18px] font-semibold text-[#F26522]">
+    Login Admin
+</h2>
+
+<p class="text-center text-gray-400 text-[13px] font-normal mt-1 mb-7">
+    Kelola data makanan dan rekomendasi 
+</p>
+
+    <!-- USERNAME -->
+    <!-- USERNAME -->
+    <div class="mb-4">
+        <div class="relative">
+    
+            <div
+                class="
+                absolute
+                left-5
+                inset-y-0
+                flex
+                items-center
+                "
+            >
+                <img
+                    src="{{ url_for('static', filename='images/icon-user.png') }}"
+                    class="w-5 h-5 opacity-60"
+                >
+            </div>
+    
+            <input
+                type="text"
+                name="username"
+                placeholder="Nama Pengguna"
+                class="
+                w-full h-12
+                pl-14 pr-5
+                rounded-2xl
+                border border-gray-200
+                focus:outline-none
+                focus:ring-2
+                focus:ring-[#F26522]
+                "
+            >
+        </div>
+    </div>
+    
+<!-- PASSWORD -->
+<div class="mb-6">
+    <div class="relative">
+
+        <div
+            class="
+            absolute
+            left-5
+            inset-y-0
+            flex
+            items-center
+            "
+        >
+            <img
+                src="{{ url_for('static', filename='images/icon-lock.png') }}"
+                class="w-5 h-5 opacity-60"
+            >
+        </div>
+
+        <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Kata Sandi"
+            class="
+            w-full h-12
+            pl-14 pr-14
+            rounded-2xl
+            border border-gray-200
+            focus:outline-none
+            focus:ring-2
+            focus:ring-[#F26522]
+            "
+        >
+
+        <div
+            class="
+            absolute
+            right-5
+            inset-y-0
+            flex
+            items-center
+            "
+        >
+            <img
+                id="togglePassword"
+                src="{{ url_for('static', filename='images/icon-eye.png') }}"
+                class="w-5 h-5 opacity-60 cursor-pointer"
+            >
+        </div>
+
+    </div>
+</div>
+    <!-- BUTTON -->
+    <button
+type="submit"
+class="
+w-full
+h-12
+rounded-2xl
+text-white
+font-semibold
+text-[15px]
+tracking-wide
+transition-all
+duration-300
+
+bg-gradient-to-r
+from-[#C84C05]
+to-[#E56A17]
+
+hover:scale-[1.02]
+hover:shadow-[0_12px_30px_rgba(242,101,34,0.35)]
+"
+>
+Masuk
+</button>
+
+<p class="text-center text-gray-400 text-[11px] font-light mt-4">
+    Akses khusus administrator
+</p>
+
+</form>
+
+<script>
+
+    setTimeout(() => {
+
+        const flash = document.querySelector('.bg-red-500');
+
+        if (flash) {
+
+            flash.style.transition = '0.5s';
+            flash.style.opacity = '0';
+
+            setTimeout(() => {
+                flash.remove();
+            }, 500);
+
+        }
+
+    }, 3000);
+
+</script>
+<script>
+const passwordInput =
+document.getElementById('password');
+
+const togglePassword =
+document.getElementById('togglePassword');
+
+let isVisible = false;
+
+togglePassword.addEventListener('click', () => {
+
+    if (!isVisible) {
+
+        passwordInput.type = 'text';
+
+        togglePassword.src =
+        "{{ url_for('static', filename='images/icon-eye-off.png') }}";
+
+        isVisible = true;
+
+    } else {
+
+        passwordInput.type = 'password';
+
+        togglePassword.src =
+        "{{ url_for('static', filename='images/icon-eye.png') }}";
+
+        isVisible = false;
+
+    }
+
+});
+</script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

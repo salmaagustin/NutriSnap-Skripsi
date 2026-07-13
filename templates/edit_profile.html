@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Profile - NutriSnap
+{% endblock %}
+
+{% block content %}
+
+<div class="bg-[#f7f3ef] min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    {% include 'includes/navbar.html' %}
+
+    <!-- Content -->
+    <div class="flex-1 max-w-xl mx-auto w-full px-4 pt-28 pb-10">
+
+        <!-- Card -->
+        <div class="bg-white rounded-[28px] shadow-lg p-7">
+
+            <!-- Heading -->
+            <div class="mb-6 text-center">
+
+                <h1 class="text-2xl font-extrabold text-[#C84C05] mb-1">
+                    Pengaturan Profil
+                </h1>
+
+                <p class="text-sm text-gray-500">
+                    Ubah data profil akun NutriSnap kamu
+                </p>
+
+            </div>
+
+            <!-- FLASH MESSAGE -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+
+                <div
+                    id="flash-message"
+                    class="
+                        fixed top-5 right-5 z-50
+                        px-6 py-4 rounded-2xl shadow-2xl
+                        text-white font-semibold
+                        transition-all duration-500
+
+                        {% if category == 'success' %}
+                            bg-green-500
+                        {% else %}
+                            bg-red-500
+                        {% endif %}
+                    "
+                >
+                    {{ message }}
+                </div>
+
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <!-- Form -->
+            <form method="POST" class="space-y-3">
+
+                <!-- Nama -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Nama Lengkap
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nama"
+                        value="{{ user['nama'] }}"
+                        required
+                        class="w-full px-4 pr-10 py-2.5 text-[13px] rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C84C05]"
+                    >
+
+                </div>
+
+                <!-- Usia -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Usia
+                    </label>
+
+                    <input
+                        type="text"
+                        inputmode="numeric"
+                        pattern="[0-9]*"
+                        name="usia"
+                        value="{{ user['usia'] }}"
+                        required
+                        class="w-full px-4 pr-10 py-2.5 text-[13px] rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C84C05]"
+                    >
+
+                </div>
+
+                <!-- Jenis Kelamin -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Jenis Kelamin
+                    </label>
+
+                    <div class="relative">
+
+                        <select
+                            name="jenis_kelamin"
+                            required
+                            class="w-full appearance-none px-4 pr-12 py-2.5 text-[13px] rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C84C05]"
+                        >
+
+                            <option value="Laki-laki"
+                                {% if user['jenis_kelamin'] == 'Laki-laki' %}selected{% endif %}>
+                                Laki-laki
+                            </option>
+
+                            <option value="Perempuan"
+                                {% if user['jenis_kelamin'] == 'Perempuan' %}selected{% endif %}>
+                                Perempuan
+                            </option>
+
+                        </select>
+
+                        <i class="fa-solid fa-chevron-down
+                                absolute right-4 top-1/2
+                                -translate-y-1/2
+                                text-gray-400 text-xs
+                                pointer-events-none">
+                        </i>
+
+                    </div>
+
+                </div>
+
+                <!-- Berat -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Berat Badan (kg)
+                    </label>
+
+                    <input
+                        type="text"
+                        inputmode="decimal"
+                        name="berat_badan"
+                        value="{{ user['berat_badan'] }}"
+                        placeholder="Contoh: 55.7"
+                        required
+                        class="w-full px-4 pr-10 py-2.5 text-[13px] rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C84C05]"
+                    >
+                    <p class="text-xs text-gray-400 mt-1">
+                        Masukkan berat badan dalam satuan kg.
+                    </p>
+                </div>
+
+                <!-- Tinggi -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Tinggi Badan (cm)
+                    </label>
+
+                    <input
+                        type="text"
+                        inputmode="numeric"
+                        name="tinggi_badan"
+                        value="{{ user['tinggi_badan'] }}"
+                        placeholder="Contoh: 165"
+                        pattern="[0-9]+"
+                        required
+                        class="w-full px-4 pr-10 py-2.5 text-[13px] rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C84C05]"
+                    >
+                    <p class="text-xs text-gray-400 mt-1">
+                        Masukkan tinggi badan dalam satuan cm.
+                    </p>
+                </div>
+
+                <!-- Aktivitas -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Aktivitas
+                    </label>
+
+                    <div class="relative">
+
+                        <select
+                            name="aktivitas"
+                            required
+                            class="w-full appearance-none px-4 pr-12 py-2.5 text-[13px] rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C84C05]"
+                        >
+
+                        <option value="sangat_ringan"
+                            {% if user['aktivitas'] == 'sangat_ringan' %}selected{% endif %}>
+                            Sangat Ringan
+                        </option>
+
+                        <option value="ringan"
+                            {% if user['aktivitas'] == 'ringan' %}selected{% endif %}>
+                            Ringan
+                        </option>
+
+                        <option value="sedang"
+                            {% if user['aktivitas'] == 'sedang' %}selected{% endif %}>
+                            Sedang
+                        </option>
+
+                        <option value="berat"
+                            {% if user['aktivitas'] == 'berat' %}selected{% endif %}>
+                            Berat
+                        </option>
+
+                    </select>
+                        <i class="fa-solid fa-chevron-down
+                        absolute right-4 top-1/2
+                        -translate-y-1/2
+                        text-gray-400 text-xs
+                        pointer-events-none"></i>
+        
+        </div>
+                </div>
+
+                <!-- Button -->
+                <div class="flex justify-center gap-3 pt-4">
+
+                    <button
+                        type="submit"
+                        class="w-44 bg-[#C84C05] hover:bg-[#a63f04] text-white py-2.5 rounded-xl text-sm font-semibold transition"
+                    >
+                        Simpan Perubahan
+                    </button>
+                
+                    <a href="/profile"
+                       class="w-36 border-2 border-[#C84C05] text-[#C84C05] py-2.5 rounded-xl text-sm font-semibold text-center hover:bg-orange-50 transition">
+                        Batal
+                    </a>
+                
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+    setTimeout(() => {
+
+        const flash = document.getElementById('flash-message');
+
+        if (flash) {
+
+            flash.style.opacity = '0';
+            flash.style.transform = 'translateY(-20px)';
+
+            setTimeout(() => {
+                flash.remove();
+            }, 500);
+
+        }
+
+    }, 3000);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Kelola Nutrisi</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!--Lucide-->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        *{
+            font-family:'Poppins',sans-serif;
+        }
+        html,
+        body{
+            overflow-x:hidden;
+            touch-action:pan-y;
+        }
+        body{
+            background:#f7f3ef;
+        }
+
+    </style>
+
+</head>
+
+    <body>
+
+    {% include 'admin/sidebar.html' %}
+    
+    <div
+    id="mainContent"
+    class="
+    min-h-screen
+    flex
+    flex-col
+    justify-between
+    transition-all
+    duration-300
+    "
+>
+    
+    <div>
+        <div class="px-3 md:px-8 py-4">
+
+    <!-- TOPBAR -->
+<div
+class="
+flex
+flex-col
+md:flex-row
+gap-4
+md:gap-0
+md:justify-between
+md:items-center
+mb-7
+">
+
+    <!-- JUDUL -->
+    <div>
+        <h1 class="text-[30px] font-bold text-[#C84C05]">
+            Kandungan Gizi Makanan
+        </h1>
+
+        <p class="text-xs text-gray-400 mt-1">
+            Kelola data kandungan dalam makanan yang digunakan untuk proses analisis dan rekomendasi NutriSnap.
+        </p>
+    </div>
+
+    <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-100">
+
+        <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-sm font-bold text-[#C84C05]">
+            A
+        </div>
+    
+        <div class="text-left">
+            <p class="text-[10px] text-gray-400 leading-tight">
+                Admin Aktif
+            </p>
+    
+            <p class="text-xs font-semibold text-gray-700 leading-tight">
+                {{ session.get('admin_username', 'admin') }}
+            </p>
+        </div>
+    
+    </div>
+</div>
+
+    <!-- CARD -->
+    <div
+    class="
+    bg-white
+    rounded-[20px] md:rounded-[30px]
+    shadow
+    overflow-hidden
+    max-w-[1200px]
+    mx-auto
+    w-full
+    ">
+
+       <!-- TOP -->
+        <div class="px-6 pt-5">
+
+            <div
+            class="
+            flex
+            flex-col
+            md:flex-row
+            gap-3
+            md:gap-0
+            md:items-center
+            md:justify-between
+            ">
+
+            <!-- SHOW -->
+            <div class="flex items-center gap-2 py-1">
+
+                <span class="text-[12px] text-gray-500">
+                    Tampilkan
+                </span>
+
+                <select
+                id="showData"
+                onchange="loadData(1)"
+                class="
+                border border-gray-200
+                rounded-lg
+                px-2
+                h-8
+                text-[12px]
+                outline-none
+                ">
+
+                    <option value="5">5</option>
+
+                    <option value="10" selected>
+                        10
+                    </option>
+
+                    <option value="25">
+                        25
+                    </option>
+
+                    <option value="50">
+                        50
+                    </option>
+
+                </select>
+
+                <span class="text-[12px] text-gray-500">
+                    data
+                </span>
+
+            </div>
+
+            <div
+            class="
+            flex
+            flex-col
+            sm:flex-row
+            gap-2
+            w-full
+            md:w-auto
+            ">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    autocomplete="off"
+                    placeholder="Cari makanan..."
+                    class="
+                    border border-gray-200
+                    rounded-lg
+                    px-3
+                    h-8
+                    text-[12px]
+                    outline-none
+                    w-full md:w-[220px]
+                    "
+                >
+            
+                <button
+                    onclick="openTambahModal()"
+                    class="
+                    bg-[#C84C05]
+                    hover:bg-[#a63e03]
+                    text-white
+                    px-3 md:px-4
+                    h-8
+                    rounded-lg
+                    text-[12px]
+                    font-semibold
+                    transition
+                    ">
+            
+                    + Tambah
+            
+                </button>
+            
+            </div>
+        </div>
+        <div
+        class="mt-3 mb-3 flex items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2">
+        
+            <i
+                data-lucide="info"
+                class="w-4 h-4 text-[#C84C05] shrink-0">
+            </i>
+        
+            <p class="text-[12px] text-gray-600 leading-5">
+        
+                Seluruh nilai kandungan gizi pada tabel ini dinyatakan berdasarkan
+                <span class="font-semibold text-[#C84C05]">
+                    100 gram bahan makanan.
+                </span>
+        
+            </p>
+        
+        </div>
+</div>
+        <!-- TABLE -->
+        <!-- TABLE -->
+    <div class="overflow-x-auto">
+
+        <div class="min-w-[900px] min-h-[420px]">
+
+            <table class="w-full border-collapse">
+
+                <thead class="bg-[#C84C05] text-white">
+
+                    <tr>
+                    
+                        <th class="px-4 py-2 text-left text-[12px] font-semibold w-[60px]">
+                            No
+                        </th>
+                    
+                        <th class="px-4 py-2 text-left text-[12px] font-semibold">
+                            Nama
+                        </th>
+                    
+                        <th class="px-4 py-2 text-left text-[12px] font-semibold w-[120px]">
+                            Kalori
+                        </th>
+                    
+                        <th class="px-4 py-2 text-left text-[12px] font-semibold w-[120px]">
+                            Protein
+                        </th>
+                    
+                        <th class="px-4 py-2 text-left text-[12px] font-semibold w-[120px]">
+                            Lemak
+                        </th>
+                    
+                        <th class="px-4 py-2 text-left text-[12px] font-semibold w-[140px]">
+                            Karbohidrat
+                        </th>
+                    
+                        <th class="px-4 py-2 text-center text-[12px] font-semibold w-[150px]">
+                            Aksi
+                        </th>
+                    
+                    </tr>
+                    
+                    </thead>
+
+                <tbody id="tableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div
+        class="
+        flex
+        flex-col
+        md:flex-row
+        gap-3
+        md:gap-0
+        md:justify-between
+        md:items-center
+        px-4
+        md:px-6
+        py-3
+        ">
+
+        <p
+        id="infoData"
+        class="
+        hidden
+        sm:block
+        text-[11px]
+        text-gray-400
+        font-normal
+        ">
+
+            <!-- PAGINATION -->
+            <div
+            id="pagination"
+            class="
+            flex
+            flex-wrap
+            justify-center
+            gap-2
+            ">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL TAMBAH / EDIT -->
+<div
+    id="modalForm"
+    class="
+    fixed inset-0
+    bg-black/40
+    hidden
+    items-center
+    justify-center
+    z-50
+    ">
+
+    <div class="
+    bg-white
+    rounded-[20px]
+    p-6
+    w-[520px]
+    max-w-[92vw]
+    shadow-2xl
+">
+
+        <h2
+            id="modalTitle"
+            class="text-[20px] font-bold text-[#C84C05] mb-4">
+
+            Tambah Makanan
+
+        </h2>
+        <div class="mb-5 bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 flex items-start gap-3">
+
+            <i data-lucide="utensils-crossed"
+               class="w-5 h-5 text-[#C84C05] mt-0.5">
+            </i>
+        
+            <div>
+        
+                <p class="text-[13px] font-semibold text-[#C84C05]">
+                    Informasi Input Data
+                </p>
+        
+                <p class="text-[12px] text-gray-600 leading-5 mt-1">
+                    Masukkan nilai kalori, protein, lemak, dan karbohidrat
+                    berdasarkan
+                    <span class="font-semibold">
+                        100 gram bahan makanan.
+                    </span>
+                </p>
+        
+            </div>
+        
+        </div>
+        <input type="hidden" id="id_makanan">
+
+        <div class="grid grid-cols-2 gap-3">
+
+            <!-- NAMA -->
+            <div class="col-span-2">
+        
+                <label class="block mb-2 text-[13px] font-medium text-gray-700">
+                    Nama Makanan
+                </label>
+        
+                <input
+                    type="text"
+                    id="nama_makanan"
+                    class="
+                    w-full
+                    border border-gray-300
+                    rounded-lg
+                    px-3 
+                    h-10
+                    outline-none
+                    focus:border-[#C84C05]
+                    "
+                >
+        
+            </div>
+        
+            <!-- KALORI -->
+            <div>
+        
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Kalori
+                </label>
+        
+                <input
+                    type="number"
+                    step="0.1"
+                    id="kalori"
+                    class="
+                    w-full
+                    border border-gray-300
+                    rounded-lg
+                    px-3 
+                    h-10
+                    outline-none
+                    focus:border-[#C84C05]
+                    "
+                >
+        
+            </div>
+        
+            <!-- PROTEIN -->
+            <div>
+        
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Protein
+                </label>
+        
+                <input
+                    type="number"
+                    step="0.1"
+                    id="protein"
+                    class="
+                    w-full
+                    border border-gray-300
+                    rounded-lg
+                    px-3 
+                    h-10
+                    outline-none
+                    focus:border-[#C84C05]
+                    "
+                >
+        
+            </div>
+        
+            <!-- LEMAK -->
+            <div>
+        
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Lemak
+                </label>
+        
+                <input
+                    type="number"
+                    step="0.1"
+                    id="lemak"
+                    class="
+                    w-full
+                    border border-gray-300
+                    rounded-lg
+                    px-3 
+                    h-10
+                    outline-none
+                    focus:border-[#C84C05]
+                    "
+                >
+        
+            </div>
+        
+            <!-- KARBO -->
+            <div>
+        
+                <label class="block mb-2 text-sm font-medium text-gray-700">
+                    Karbohidrat
+                </label>
+        
+                <input
+                    type="number"
+                    step="0.1"
+                    id="karbohidrat"
+                    class="
+                    w-full
+                    border border-gray-300
+                    rounded-lg
+                    px-3 
+                    h-10
+                    outline-none
+                    focus:border-[#C84C05]
+                    "
+                >
+        
+            </div>
+        
+        </div>
+
+        <!-- BUTTON -->
+        <div class="flex gap-2 pt-4">
+
+            <button
+                onclick="closeModal()"
+                class="
+                flex-1
+                bg-gray-200
+                h-10
+                rounded-lg
+                text-sm
+                font-semibold
+                ">
+
+                Batal
+
+            </button>
+
+            <button
+                onclick="simpanData()"
+                class="
+                flex-1
+                bg-[#C84C05]
+                text-white
+                h-10
+                rounded-lg
+                text-sm
+                font-semibold
+                ">
+
+                Simpan
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentPage = 1
+
+// =========================================
+// LOAD DATA
+// =========================================
+async function loadData(page = 1){
+
+    currentPage = page
+
+    const show =
+    document.getElementById('showData').value
+
+    const search =
+    document.getElementById('searchInput').value
+
+    const response =
+    await fetch(
+
+        `/admin/get_makanan?page=${page}&show=${show}&search=${search}`
+
+    )
+
+    const result =
+    await response.json()
+
+    const data = result.data
+
+    const tableBody =
+    document.getElementById('tableBody')
+
+    tableBody.innerHTML = ''
+    tableBody.style.minHeight = "420px"
+
+    // =====================================
+    // LOOP DATA
+    // =====================================
+    data.forEach((item, index) => {
+
+        tableBody.innerHTML += `
+        
+        <tr class="border-b border-gray-100 hover:bg-orange-50 transition">
+
+            <td class="px-7 py-2 text-[12px] text-gray-700 align-middle">
+
+                ${(page - 1) * show * 1 + index + 1}
+
+            </td>
+
+            <td class="
+            px-4 py-2
+            text-[12px]
+            text-gray-800
+            font-medium
+            truncate
+            overflow-hidden
+            ">
+
+                ${item.nama_makanan}
+
+            </td>
+
+            <td class="
+            px-4 py-2
+            text-[12px]
+            text-gray-700
+            whitespace-nowrap
+            ">
+
+                ${item.kalori}
+
+            </td>
+
+            <td class="
+            px-4 py-2
+            text-[12px]
+            text-gray-700
+            whitespace-nowrap
+            ">
+
+                ${item.protein}
+
+            </td>
+
+            <td class="
+            px-4 py-2
+            text-[12px]
+            text-gray-700
+            whitespace-nowrap
+            ">
+
+                ${item.lemak}
+
+            </td>
+
+            <td class="
+            px-4 py-2
+            text-[12px]
+            text-gray-700
+            whitespace-nowrap
+            ">
+
+                ${item.karbohidrat}
+
+            </td>
+
+            <td class="
+            px-4 py-2
+            w-[90px]
+            ">
+
+                <div class="flex justify-center items-center gap-2">
+                    <div class="flex justify-center gap-3">
+
+
+                    <button
+                    onclick='openEditModal(${JSON.stringify(item)})'
+                    class="
+                    text-[#F26522]
+                    hover:text-[#C84C05]
+                    hover:scale-110
+                    transition
+                    ">
+
+                    <i
+                        data-lucide="square-pen"
+                        class="w-4 h-[42px]">
+                    </i>
+
+                </button>
+
+                <button
+                    onclick="hapusData(${item.id_makanan})"
+                    class="
+                    text-red-500
+                    hover:text-red-600
+                    hover:scale-110
+                    transition
+                    ">
+
+                    <i
+                        data-lucide="trash-2"
+                        class="w-4 h-4">
+                    </i>
+
+                </button>
+
+</div>
+                    
+
+                </div>
+
+            </td>
+
+        </tr>
+        `
+    })
+    lucide.createIcons();
+    // =====================================
+    // INFO
+    // =====================================
+    document.getElementById('infoData')
+    .innerText =
+    `Menampilkan ${data.length} dari ${result.total_data} data`
+
+    // =====================================
+    // PAGINATION
+    // =====================================
+    const pagination =
+    document.getElementById('pagination')
+
+    pagination.innerHTML = ''
+
+    // PREVIOUS
+    pagination.innerHTML += `
+        <button
+            onclick="loadData(${page - 1})"
+            ${page == 1 ? 'disabled' : ''}
+            class="
+            h-9
+            px-3
+            text-[12px]
+            border border-gray-200
+            rounded-xl
+            disabled:opacity-40
+            ">
+            Sebelumnya
+        </button>
+    `
+
+    // ANGKA
+
+    const groupSize = 4
+
+const currentGroup =
+Math.floor((page - 1) / groupSize)
+
+const startPage =
+(currentGroup * groupSize) + 1
+
+const endPage =
+Math.min(
+startPage + groupSize - 1,
+result.total_page
+)
+
+for(let i = startPage; i <= endPage; i++){
+
+    pagination.innerHTML += `
+        <button
+            onclick="loadData(${i})"
+            class="
+            w-9 h-9
+            rounded-xl
+            text-[12px]
+            font-medium
+            transition
+            ${
+                i == page
+                ? 'bg-[#C84C05] text-white'
+                : 'border border-gray-200 hover:bg-gray-50'
+            }
+            ">
+
+            ${i}
+
+        </button>
+    `
+}
+
+    // NEXT
+    pagination.innerHTML += `
+        <button
+            onclick="loadData(${page + 1})"
+            ${page == result.total_page ? 'disabled' : ''}
+            class="
+            h-9
+            px-3
+            text-[12px]
+            border border-gray-200
+            rounded-xl
+            disabled:opacity-40
+            ">
+            Selanjutnya
+        </button>
+    `
+}
+
+// =========================================
+// SEARCH REALTIME
+// =========================================
+document
+.getElementById('searchInput')
+.addEventListener('input', () => {
+
+    loadData(1)
+
+})
+
+// =========================================
+// OPEN TAMBAH
+// =========================================
+function openTambahModal(){
+
+    document
+    .getElementById('modalTitle')
+    .innerText = 'Tambah Makanan'
+
+    document
+    .getElementById('id_makanan')
+    .value = ''
+
+    document
+    .getElementById('nama_makanan')
+    .value = ''
+
+    document
+    .getElementById('kalori')
+    .value = ''
+
+    document
+    .getElementById('protein')
+    .value = ''
+
+    document
+    .getElementById('lemak')
+    .value = ''
+
+    document
+    .getElementById('karbohidrat')
+    .value = ''
+
+    openModal()
+}
+
+// =========================================
+// OPEN EDIT
+// =========================================
+function openEditModal(item){
+
+    document
+    .getElementById('modalTitle')
+    .innerText = 'Edit Makanan'
+
+    document
+    .getElementById('id_makanan')
+    .value = item.id_makanan
+
+    document
+    .getElementById('nama_makanan')
+    .value = item.nama_makanan
+
+    document
+    .getElementById('kalori')
+    .value = item.kalori
+
+    document
+    .getElementById('protein')
+    .value = item.protein
+
+    document
+    .getElementById('lemak')
+    .value = item.lemak
+
+    document
+    .getElementById('karbohidrat')
+    .value = item.karbohidrat
+
+    openModal()
+}
+
+// =========================================
+// OPEN MODAL
+// =========================================
+function openModal(){
+
+    document
+    .getElementById('modalForm')
+    .classList.remove('hidden')
+
+    document
+    .getElementById('modalForm')
+    .classList.add('flex')
+}
+
+// =========================================
+// CLOSE MODAL
+// =========================================
+function closeModal(){
+
+    document
+    .getElementById('modalForm')
+    .classList.remove('flex')
+
+    document
+    .getElementById('modalForm')
+    .classList.add('hidden')
+}
+
+// =========================================
+// SIMPAN DATA
+// =========================================
+async function simpanData(){
+
+    const id =
+    document.getElementById('id_makanan').value
+
+    const nama =
+    document.getElementById('nama_makanan').value.trim()
+
+    const kalori =
+    document.getElementById('kalori').value.trim()
+
+    const protein =
+    document.getElementById('protein').value.trim()
+
+    const lemak =
+    document.getElementById('lemak').value.trim()
+
+    const karbohidrat =
+    document.getElementById('karbohidrat').value.trim()
+
+    if(
+        nama === '' ||
+        kalori === '' ||
+        protein === '' ||
+        lemak === '' ||
+        karbohidrat === ''
+    ){
+        alert('Semua data wajib diisi!')
+        return
+    }
+
+    const data = {
+
+    nama_makanan: nama,
+
+    kalori: kalori.replace(',', '.'),
+
+    protein: protein.replace(',', '.'),
+
+    lemak: lemak.replace(',', '.'),
+
+    karbohidrat: karbohidrat.replace(',', '.')
+
+    }
+
+    let url =
+    '/admin/tambah_makanan'
+
+    // EDIT
+    if(id){
+
+        url =
+        '/admin/edit_makanan'
+
+        data.id_makanan = id
+    }
+
+    const response =
+    await fetch(url, {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify(data)
+
+    })
+
+    const result =
+    await response.json()
+    console.log(result)
+
+    if(!result.success){
+
+        alert(result.message)
+
+        return
+        }
+
+    if(result.success){
+
+        closeModal()
+
+        loadData(currentPage)
+    }
+}
+
+// =========================================
+// HAPUS DATA
+// =========================================
+async function hapusData(id){
+
+    const konfirmasi =
+    confirm('Yakin ingin menghapus makanan?')
+
+    if(!konfirmasi) return
+
+    const response =
+    await fetch('/admin/hapus_makanan', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            id_makanan: id
+        })
+
+    })
+
+    const result =
+    await response.json()
+
+    if(result.success){
+
+        loadData(currentPage)
+    }
+}
+
+// =========================================
+// LOAD AWAL
+// =========================================
+loadData()
+
+</script>
+
+    </div>
+
+{% include 'admin/footer.html' %}
+    </div>
+</div>
+<script>
+    document.addEventListener('gesturestart', e => e.preventDefault());
+    document.addEventListener('gesturechange', e => e.preventDefault());
+    document.addEventListener('gestureend', e => e.preventDefault());
+    </script>
+</body>
+</html>
