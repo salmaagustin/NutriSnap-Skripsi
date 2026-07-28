@@ -1013,9 +1013,14 @@ def predict():
         })
 
     except Exception as e:
-        if filepath and os.path.exists(filepath):
-            os.remove(filepath)
-        return jsonify({'error': f"Terjadi kesalahan: {str(e)}"}), 500
+   	 import traceback
+
+   	 print("ERROR PREDICT:")
+   	 print(traceback.format_exc())
+
+   	 return jsonify({
+        	'error': str(e)
+   	 }), 500
 
 @app.route('/static/uploads/<filename>')
 def uploaded_file(filename):
@@ -2643,4 +2648,4 @@ def get_pengguna():
     })
 if __name__ == '__main__':
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)

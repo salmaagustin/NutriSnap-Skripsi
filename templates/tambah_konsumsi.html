@@ -881,7 +881,7 @@ try {
 
     console.log(err)
 
-    alert('Terjadi kesalahan')
+    alert('Terjadi kesalahan pada file gambar yang dipilih. Silakan coba unggah ulang atau gunakan gambar lain.')
 }
 }
 
@@ -1527,55 +1527,37 @@ canvas.toBlob(async function(blob){
 
         if(result.class === 'Tidak_Dikenali'){
 
-        hideLoading()
-        alert('Makanan tidak dikenali')
+       	   hideLoading()
+           alert('Makanan tidak dikenali')
+           return
+        }
+	if(result.need_variant){
+	   hideLoading()
+	   closeCameraModal()
+
+   	   openVariantModal(
+       		 result.variants,
+       		 canvas.toDataURL()
+   	    )
+
         return
-        }
+	}	
 
-        const namaMakanan =
-        result.nama_database
-
-        const responseCari =
-        await fetch(
-            `/search_makanan?keyword=${namaMakanan}&page=1`
-        )
-
-        const dataCari =
-        await responseCari.json()
-
-        if(dataCari.data.length === 0){
-
-            hideLoading()
-            alert('Makanan tidak ditemukan')
-            return
-        }
-
-        const makanan =
-        dataCari.data[0]
-
-        openModal(
-
-            makanan.id_makanan,
-
-            makanan.nama_makanan,
-
-            makanan.kalori,
-
-            makanan.protein,
-
-            makanan.lemak,
-
-            makanan.karbohidrat,
-
+	openModal(
+            result.id_makanan,
+            result.nama_makanan,
+            result.kalori,
+            result.protein,
+            result.lemak,
+            result.karbohidrat,
             canvas.toDataURL()
         )
-
     }catch(err){
         hideLoading()
 
         console.log(err)
 
-        alert('Terjadi kesalahan')
+        alert('Terjadi kesalahan pada file gambar yang dipilih. Silakan coba unggah ulang atau gunakan gambar lain.')
     }
 
 }, 'image/jpeg')
